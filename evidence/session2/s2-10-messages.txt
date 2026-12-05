@@ -1,0 +1,14 @@
+Restful Booker Platform Demo
+Rooms
+Report
+Branding
+Messages 1
+Front Page
+Logout
+
+Name
+
+Subject
+
+James Dean
+Booking enquiry

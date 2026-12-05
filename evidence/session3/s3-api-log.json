@@ -1,0 +1,145 @@
+[
+ {
+  "method": "GET",
+  "url": "https://automationintesting.online/ui-api/branding",
+  "status": 200,
+  "req_headers": {
+   "sec-ch-ua-platform": "\"Windows\"",
+   "referer": "https://automationintesting.online/",
+   "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36",
+   "sec-ch-ua": "\"HeadlessChrome\";v=\"159\", \"Not/A)Brand\";v=\"8\", \"Chromium\";v=\"159\"",
+   "sec-ch-ua-mobile": "?0"
+  },
+  "resp_body": "{\"address\":{\"county\":\"Dilbery\",\"line1\":\"Shady Meadows B&B\",\"line2\":\"Shadows valley\",\"postCode\":\"N1 1AA\",\"postTown\":\"Newingtonfordburyshire\"},\"contact\":{\"email\":\"fake@fakeemail.com\",\"name\":\"Shady Meadows B&B\",\"phone\":\"012345678901\"},\"description\":\"Welcome to Shady Meadows, a delightful Bed & Breakfast nestled in the hills on Newingtonfordburyshire. A place so beautiful you will never want to leave. All our rooms have comfortable beds and we provide breakfast from the locally sourced supermarket. It is a delightful place.\",\"directions\":\"Welcome to Shady Meadows, a delightful Bed & Breakfast nestled in the hills on Newingtonfordburyshire. A place so beautiful you will never want to leave. All our rooms have comfortable beds and we provide breakfast from the locally sourced supermarket. It is a delightful place.\",\"logoUrl\":\"/images/rbp-logo.jpg\",\"map\":{\"latitude\":52.6351204,\"longitude\":1.2733774},\"name\":\"Shady Meadows B&B\"}"
+ },
+ {
+  "method": "GET",
+  "url": "https://automationintesting.online/ui-api/room",
+  "status": 200,
+  "req_headers": {
+   "sec-ch-ua-platform": "\"Windows\"",
+   "referer": "https://automationintesting.online/",
+   "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36",
+   "sec-ch-ua": "\"HeadlessChrome\";v=\"159\", \"Not/A)Brand\";v=\"8\", \"Chromium\";v=\"159\"",
+   "sec-ch-ua-mobile": "?0"
+  },
+  "resp_body": "{\"rooms\":[{\"accessible\":false,\"description\":\"Please enter a description for this room\",\"features\":[\"TV\"],\"image\":\"https://www.mwtestconsultancy.co.uk/img/room1.jpg\",\"roomName\":\"101\",\"roomPrice\":99,\"roomid\":6,\"type\":\"Single\"},{\"accessible\":false,\"description\":\"Please enter a description for this room\",\"features\":[\"WiFi\",\"TV\"],\"image\":\"https://www.mwtestconsultancy.co.uk/img/room1.jpg\",\"roomName\":\"999\",\"roomPrice\":120,\"roomid\":7,\"type\":\"Single\"},{\"accessible\":false,\"description\":\"Please enter a description for this room\",\"features\":[\"WiFi\",\"Refreshments\",\"Safe\"],\"image\":\"https://www.mwtestconsultancy.co.uk/img/room1.jpg\",\"roomName\":\"102\",\"roomPrice\":999,\"roomid\":8,\"type\":\"Single\"}]}"
+ },
+ {
+  "method": "GET",
+  "url": "https://www.mwtestconsultancy.co.uk/img/room1.jpg",
+  "status": 404,
+  "req_headers": {
+   "sec-ch-ua-platform": "\"Windows\"",
+   "referer": "https://automationintesting.online/",
+   "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36",
+   "sec-ch-ua": "\"HeadlessChrome\";v=\"159\", \"Not/A)Brand\";v=\"8\", \"Chromium\";v=\"159\"",
+   "sec-ch-ua-mobile": "?0"
+  },
+  "resp_body": "File not found"
+ },
+ {
+  "method": "GET",
+  "url": "https://automationintesting.online/ui-api/branding",
+  "status": 200,
+  "req_headers": {
+   "sec-ch-ua-platform": "\"Windows\"",
+   "referer": "https://automationintesting.online/reservation/1?checkin=2027-01-05&checkout=2027-01-07",
+   "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36",
+   "sec-ch-ua": "\"HeadlessChrome\";v=\"159\", \"Not/A)Brand\";v=\"8\", \"Chromium\";v=\"159\"",
+   "sec-ch-ua-mobile": "?0"
+  },
+  "resp_body": "{\"address\":{\"county\":\"Dilbery\",\"line1\":\"Shady Meadows B&B\",\"line2\":\"Shadows valley\",\"postCode\":\"N1 1AA\",\"postTown\":\"Newingtonfordburyshire\"},\"contact\":{\"email\":\"fake@fakeemail.com\",\"name\":\"Shady Meadows B&B\",\"phone\":\"012345678901\"},\"description\":\"Welcome to Shady Meadows, a delightful Bed & Breakfast nestled in the hills on Newingtonfordburyshire. A place so beautiful you will never want to leave. All our rooms have comfortable beds and we provide breakfast from the locally sourced supermarket. It is a delightful place.\",\"directions\":\"Welcome to Shady Meadows, a delightful Bed & Breakfast nestled in the hills on Newingtonfordburyshire. A place so beautiful you will never want to leave. All our rooms have comfortable beds and we provide breakfast from the locally sourced supermarket. It is a delightful place.\",\"logoUrl\":\"/images/rbp-logo.jpg\",\"map\":{\"latitude\":52.6351204,\"longitude\":1.2733774},\"name\":\"Shady Meadows B&B\"}"
+ },
+ {
+  "method": "GET",
+  "url": "https://automationintesting.online/ui-api/room/1",
+  "status": 500,
+  "req_headers": {
+   "sec-ch-ua-platform": "\"Windows\"",
+   "referer": "https://automationintesting.online/reservation/1?checkin=2027-01-05&checkout=2027-01-07",
+   "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36",
+   "sec-ch-ua": "\"HeadlessChrome\";v=\"159\", \"Not/A)Brand\";v=\"8\", \"Chromium\";v=\"159\"",
+   "sec-ch-ua-mobile": "?0"
+  },
+  "resp_body": "{\"timestamp\":\"2026-12-05T09:30:40.098Z\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/room/1\"}"
+ },
+ {
+  "method": "GET",
+  "url": "https://automationintesting.online/ui-api/branding",
+  "status": 200,
+  "req_headers": {
+   "sec-ch-ua-platform": "\"Windows\"",
+   "referer": "https://automationintesting.online/reservation/1?checkin=2026-12-05&checkout=2026-12-06",
+   "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36",
+   "sec-ch-ua": "\"HeadlessChrome\";v=\"159\", \"Not/A)Brand\";v=\"8\", \"Chromium\";v=\"159\"",
+   "sec-ch-ua-mobile": "?0"
+  },
+  "resp_body": "{\"address\":{\"county\":\"Dilbery\",\"line1\":\"Shady Meadows B&B\",\"line2\":\"Shadows valley\",\"postCode\":\"N1 1AA\",\"postTown\":\"Newingtonfordburyshire\"},\"contact\":{\"email\":\"fake@fakeemail.com\",\"name\":\"Shady Meadows B&B\",\"phone\":\"012345678901\"},\"description\":\"Welcome to Shady Meadows, a delightful Bed & Breakfast nestled in the hills on Newingtonfordburyshire. A place so beautiful you will never want to leave. All our rooms have comfortable beds and we provide breakfast from the locally sourced supermarket. It is a delightful place.\",\"directions\":\"Welcome to Shady Meadows, a delightful Bed & Breakfast nestled in the hills on Newingtonfordburyshire. A place so beautiful you will never want to leave. All our rooms have comfortable beds and we provide breakfast from the locally sourced supermarket. It is a delightful place.\",\"logoUrl\":\"/images/rbp-logo.jpg\",\"map\":{\"latitude\":52.6351204,\"longitude\":1.2733774},\"name\":\"Shady Meadows B&B\"}"
+ },
+ {
+  "method": "GET",
+  "url": "https://automationintesting.online/ui-api/room/1",
+  "status": 500,
+  "req_headers": {
+   "sec-ch-ua-platform": "\"Windows\"",
+   "referer": "https://automationintesting.online/reservation/1?checkin=2026-12-05&checkout=2026-12-06",
+   "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36",
+   "sec-ch-ua": "\"HeadlessChrome\";v=\"159\", \"Not/A)Brand\";v=\"8\", \"Chromium\";v=\"159\"",
+   "sec-ch-ua-mobile": "?0"
+  },
+  "resp_body": "{\"timestamp\":\"2026-12-05T09:31:15.387Z\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/room/1\"}"
+ },
+ {
+  "method": "GET",
+  "url": "https://automationintesting.online/ui-api/branding",
+  "status": 200,
+  "req_headers": {
+   "sec-ch-ua-platform": "\"Windows\"",
+   "referer": "https://automationintesting.online/reservation/2?checkin=2027-01-05&checkout=2027-01-07",
+   "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36",
+   "sec-ch-ua": "\"HeadlessChrome\";v=\"159\", \"Not/A)Brand\";v=\"8\", \"Chromium\";v=\"159\"",
+   "sec-ch-ua-mobile": "?0"
+  },
+  "resp_body": "{\"address\":{\"county\":\"Dilbery\",\"line1\":\"Shady Meadows B&B\",\"line2\":\"Shadows valley\",\"postCode\":\"N1 1AA\",\"postTown\":\"Newingtonfordburyshire\"},\"contact\":{\"email\":\"fake@fakeemail.com\",\"name\":\"Shady Meadows B&B\",\"phone\":\"012345678901\"},\"description\":\"Welcome to Shady Meadows, a delightful Bed & Breakfast nestled in the hills on Newingtonfordburyshire. A place so beautiful you will never want to leave. All our rooms have comfortable beds and we provide breakfast from the locally sourced supermarket. It is a delightful place.\",\"directions\":\"Welcome to Shady Meadows, a delightful Bed & Breakfast nestled in the hills on Newingtonfordburyshire. A place so beautiful you will never want to leave. All our rooms have comfortable beds and we provide breakfast from the locally sourced supermarket. It is a delightful place.\",\"logoUrl\":\"/images/rbp-logo.jpg\",\"map\":{\"latitude\":52.6351204,\"longitude\":1.2733774},\"name\":\"Shady Meadows B&B\"}"
+ },
+ {
+  "method": "GET",
+  "url": "https://automationintesting.online/ui-api/room/2",
+  "status": 500,
+  "req_headers": {
+   "sec-ch-ua-platform": "\"Windows\"",
+   "referer": "https://automationintesting.online/reservation/2?checkin=2027-01-05&checkout=2027-01-07",
+   "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36",
+   "sec-ch-ua": "\"HeadlessChrome\";v=\"159\", \"Not/A)Brand\";v=\"8\", \"Chromium\";v=\"159\"",
+   "sec-ch-ua-mobile": "?0"
+  },
+  "resp_body": "{\"timestamp\":\"2026-12-05T09:31:50.592Z\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/room/2\"}"
+ },
+ {
+  "method": "GET",
+  "url": "https://automationintesting.online/ui-api/branding",
+  "status": 200,
+  "req_headers": {
+   "sec-ch-ua-platform": "\"Windows\"",
+   "referer": "https://automationintesting.online/reservation/1?checkin=2027-02-01&checkout=2027-02-28",
+   "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36",
+   "sec-ch-ua": "\"HeadlessChrome\";v=\"159\", \"Not/A)Brand\";v=\"8\", \"Chromium\";v=\"159\"",
+   "sec-ch-ua-mobile": "?0"
+  },
+  "resp_body": "{\"address\":{\"county\":\"Dilbery\",\"line1\":\"Shady Meadows B&B\",\"line2\":\"Shadows valley\",\"postCode\":\"N1 1AA\",\"postTown\":\"Newingtonfordburyshire\"},\"contact\":{\"email\":\"fake@fakeemail.com\",\"name\":\"Shady Meadows B&B\",\"phone\":\"012345678901\"},\"description\":\"Welcome to Shady Meadows, a delightful Bed & Breakfast nestled in the hills on Newingtonfordburyshire. A place so beautiful you will never want to leave. All our rooms have comfortable beds and we provide breakfast from the locally sourced supermarket. It is a delightful place.\",\"directions\":\"Welcome to Shady Meadows, a delightful Bed & Breakfast nestled in the hills on Newingtonfordburyshire. A place so beautiful you will never want to leave. All our rooms have comfortable beds and we provide breakfast from the locally sourced supermarket. It is a delightful place.\",\"logoUrl\":\"/images/rbp-logo.jpg\",\"map\":{\"latitude\":52.6351204,\"longitude\":1.2733774},\"name\":\"Shady Meadows B&B\"}"
+ },
+ {
+  "method": "GET",
+  "url": "https://automationintesting.online/ui-api/room/1",
+  "status": 500,
+  "req_headers": {
+   "sec-ch-ua-platform": "\"Windows\"",
+   "referer": "https://automationintesting.online/reservation/1?checkin=2027-02-01&checkout=2027-02-28",
+   "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36",
+   "sec-ch-ua": "\"HeadlessChrome\";v=\"159\", \"Not/A)Brand\";v=\"8\", \"Chromium\";v=\"159\"",
+   "sec-ch-ua-mobile": "?0"
+  },
+  "resp_body": "{\"timestamp\":\"2026-12-05T09:32:25.790Z\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/room/1\"}"
+ }
+]
