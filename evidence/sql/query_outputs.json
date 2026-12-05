@@ -1,0 +1,397 @@
+{
+  "Q1": {
+    "description": "Every room with confirmed-booking count and total booked value (0 for none)",
+    "sql": "SELECT\n    r.id                                    AS room_id,\n    r.room_number,\n    r.room_type,\n    r.price_per_night,\n    COUNT(b.id)                             AS confirmed_bookings,\n    COALESCE(SUM(b.totalprice), 0)          AS total_booked_value\nFROM rooms r\nLEFT JOIN bookings b\n       ON b.room_id = r.id\n      AND LOWER(b.status) = 'confirmed'\nGROUP BY r.id, r.room_number, r.room_type, r.price_per_night\nORDER BY r.id;",
+    "rows": [
+      {
+        "room_id": 1,
+        "room_number": "101",
+        "room_type": "Single",
+        "price_per_night": 2500,
+        "confirmed_bookings": 2,
+        "total_booked_value": 17500
+      },
+      {
+        "room_id": 2,
+        "room_number": "102",
+        "room_type": "Double",
+        "price_per_night": 4000,
+        "confirmed_bookings": 3,
+        "total_booked_value": 28000
+      },
+      {
+        "room_id": 3,
+        "room_number": "103",
+        "room_type": "Twin",
+        "price_per_night": 3800,
+        "confirmed_bookings": 1,
+        "total_booked_value": 3800
+      },
+      {
+        "room_id": 4,
+        "room_number": "201",
+        "room_type": "Family",
+        "price_per_night": 6500,
+        "confirmed_bookings": 2,
+        "total_booked_value": 40500
+      },
+      {
+        "room_id": 5,
+        "room_number": "202",
+        "room_type": "Suite",
+        "price_per_night": null,
+        "confirmed_bookings": 0,
+        "total_booked_value": 0
+      },
+      {
+        "room_id": 6,
+        "room_number": "101",
+        "room_type": "Double",
+        "price_per_night": 4000,
+        "confirmed_bookings": 1,
+        "total_booked_value": 4000
+      },
+      {
+        "room_id": 7,
+        "room_number": "203",
+        "room_type": "Single",
+        "price_per_night": 0,
+        "confirmed_bookings": 0,
+        "total_booked_value": 0
+      }
+    ]
+  },
+  "Q2": {
+    "description": "Guests with more than one booking (GROUP BY / HAVING)",
+    "sql": "SELECT\n    g.id                AS guest_id,\n    g.firstname,\n    g.lastname,\n    g.email,\n    COUNT(b.id)         AS booking_count\nFROM guests g\nJOIN bookings b ON b.guest_id = g.id\nGROUP BY g.id, g.firstname, g.lastname, g.email\nHAVING COUNT(b.id) > 1\nORDER BY booking_count DESC;",
+    "rows": [
+      {
+        "guest_id": 1,
+        "firstname": "Rahul",
+        "lastname": "Verma",
+        "email": "rahul.verma@example.com",
+        "booking_count": 2
+      },
+      {
+        "guest_id": 2,
+        "firstname": "Meera",
+        "lastname": "Nair",
+        "email": "meera.nair@example.com",
+        "booking_count": 2
+      },
+      {
+        "guest_id": 6,
+        "firstname": "Daniel",
+        "lastname": "Joseph",
+        "email": "daniel.joseph@example.com",
+        "booking_count": 2
+      }
+    ]
+  },
+  "Q3": {
+    "description": "Rooms free every night 2026-03-12 to 2026-03-14 (checkout frees room same day)",
+    "sql": "SELECT\n    r.id,\n    r.room_number,\n    r.room_type,\n    r.price_per_night\nFROM rooms r\nWHERE r.id NOT IN (\n    SELECT DISTINCT b.room_id\n    FROM bookings b\n    WHERE LOWER(b.status) != 'cancelled'\n      AND b.checkin  < '2026-03-14'\n      AND b.checkout > '2026-03-12'\n)\nORDER BY r.id;",
+    "rows": [
+      {
+        "id": 2,
+        "room_number": "102",
+        "room_type": "Double",
+        "price_per_night": 4000
+      },
+      {
+        "id": 3,
+        "room_number": "103",
+        "room_type": "Twin",
+        "price_per_night": 3800
+      },
+      {
+        "id": 4,
+        "room_number": "201",
+        "room_type": "Family",
+        "price_per_night": 6500
+      },
+      {
+        "id": 5,
+        "room_number": "202",
+        "room_type": "Suite",
+        "price_per_night": null
+      },
+      {
+        "id": 7,
+        "room_number": "203",
+        "room_type": "Single",
+        "price_per_night": 0
+      }
+    ]
+  },
+  "Q4": {
+    "description": "Nights booked per room in March 2026 (clipped to March window)",
+    "sql": "SELECT\n    r.id                                        AS room_id,\n    r.room_number,\n    r.room_type,\n    SUM(\n        CAST(\n            julianday(\n                MIN(b.checkout, '2026-04-01')\n            ) - julianday(\n                MAX(b.checkin,  '2026-03-01')\n            )\n        AS INTEGER)\n    )                                           AS nights_in_march\nFROM rooms r\nJOIN bookings b ON b.room_id = r.id\nWHERE LOWER(b.status) != 'cancelled'\n  AND b.checkin  < '2026-04-01'\n  AND b.checkout > '2026-03-01'\nGROUP BY r.id, r.room_number, r.room_type\nORDER BY r.id;",
+    "rows": [
+      {
+        "room_id": 1,
+        "room_number": "101",
+        "room_type": "Single",
+        "nights_in_march": 7
+      },
+      {
+        "room_id": 2,
+        "room_number": "102",
+        "room_type": "Double",
+        "nights_in_march": 1
+      },
+      {
+        "room_id": 3,
+        "room_number": "103",
+        "room_type": "Twin",
+        "nights_in_march": 0
+      },
+      {
+        "room_id": 4,
+        "room_number": "201",
+        "room_type": "Family",
+        "nights_in_march": 3
+      },
+      {
+        "room_id": 6,
+        "room_number": "101",
+        "room_type": "Double",
+        "nights_in_march": 1
+      }
+    ]
+  },
+  "A1": {
+    "description": "ANOMALY: bookings where checkout <= checkin (invalid date range)",
+    "sql": "SELECT id, room_id, guest_id, checkin, checkout, totalprice, status\nFROM bookings\nWHERE checkout <= checkin\nORDER BY id;",
+    "rows": [
+      {
+        "id": 3,
+        "room_id": 2,
+        "guest_id": 3,
+        "checkin": "2026-03-05",
+        "checkout": "2026-03-03",
+        "totalprice": 8000,
+        "status": "confirmed"
+      },
+      {
+        "id": 4,
+        "room_id": 3,
+        "guest_id": 4,
+        "checkin": "2026-03-20",
+        "checkout": "2026-03-20",
+        "totalprice": 3800,
+        "status": "confirmed"
+      }
+    ]
+  },
+  "A2": {
+    "description": "ANOMALY: bookings referencing a room_id that does not exist in rooms table",
+    "sql": "SELECT id, room_id, guest_id, checkin, checkout, totalprice, status\nFROM bookings\nWHERE room_id NOT IN (SELECT id FROM rooms)\nORDER BY id;",
+    "rows": [
+      {
+        "id": 6,
+        "room_id": 9,
+        "guest_id": 7,
+        "checkin": "2026-03-08",
+        "checkout": "2026-03-09",
+        "totalprice": 2500,
+        "status": "confirmed"
+      }
+    ]
+  },
+  "A3": {
+    "description": "ANOMALY: bookings referencing a guest_id that does not exist in guests table",
+    "sql": "SELECT id, room_id, guest_id, checkin, checkout, totalprice, status\nFROM bookings\nWHERE guest_id NOT IN (SELECT id FROM guests)\nORDER BY id;",
+    "rows": [
+      {
+        "id": 7,
+        "room_id": 2,
+        "guest_id": 42,
+        "checkin": "2026-03-18",
+        "checkout": "2026-03-21",
+        "totalprice": 12000,
+        "status": "confirmed"
+      }
+    ]
+  },
+  "A4": {
+    "description": "ANOMALY: rooms with NULL or zero/negative price_per_night",
+    "sql": "SELECT id, room_number, room_type, price_per_night\nFROM rooms\nWHERE price_per_night IS NULL OR price_per_night <= 0\nORDER BY id;",
+    "rows": [
+      {
+        "id": 5,
+        "room_number": "202",
+        "room_type": "Suite",
+        "price_per_night": null
+      },
+      {
+        "id": 7,
+        "room_number": "203",
+        "room_type": "Single",
+        "price_per_night": 0
+      }
+    ]
+  },
+  "A5": {
+    "description": "ANOMALY: duplicate room_number values in rooms table",
+    "sql": "SELECT r1.id AS id1, r1.room_number, r1.room_type,\n       r2.id AS id2, r2.room_type AS type2\nFROM rooms r1\nJOIN rooms r2 ON r1.room_number = r2.room_number AND r1.id < r2.id\nORDER BY r1.room_number;",
+    "rows": [
+      {
+        "id1": 1,
+        "room_number": "101",
+        "room_type": "Single",
+        "id2": 6,
+        "type2": "Double"
+      }
+    ]
+  },
+  "A6": {
+    "description": "ANOMALY: guests with malformed email (no @ symbol)",
+    "sql": "SELECT id, firstname, lastname, email\nFROM guests\nWHERE email IS NOT NULL\n  AND email NOT LIKE '%@%'\nORDER BY id;",
+    "rows": [
+      {
+        "id": 5,
+        "firstname": "Fatima",
+        "lastname": "Khan",
+        "email": "fatima.khanexample.com"
+      }
+    ]
+  },
+  "A7": {
+    "description": "ANOMALY: likely duplicate guests (same name + phone, different id/email case)",
+    "sql": "SELECT g1.id AS id1, g1.firstname, g1.lastname, g1.email,\n       g2.id AS id2, g2.email AS email2, g2.phone AS phone2\nFROM guests g1\nJOIN guests g2\n  ON LOWER(g1.firstname) = LOWER(g2.firstname)\n AND LOWER(g1.lastname)  = LOWER(g2.lastname)\n AND g1.phone = g2.phone\n AND g1.id < g2.id\nORDER BY g1.id;",
+    "rows": [
+      {
+        "id1": 1,
+        "firstname": "Rahul",
+        "lastname": "Verma",
+        "email": "rahul.verma@example.com",
+        "id2": 4,
+        "email2": "Rahul.Verma@example.com",
+        "phone2": "9800000001"
+      }
+    ]
+  },
+  "A8": {
+    "description": "ANOMALY: payment amount exceeds booking totalprice (overcharge)",
+    "sql": "SELECT p.id, p.booking_id, p.amount, p.status,\n       b.totalprice\nFROM payments p\nJOIN bookings b ON b.id = p.booking_id\nWHERE p.amount > b.totalprice\n  AND p.status = 'captured'\nORDER BY p.id;",
+    "rows": [
+      {
+        "id": 5,
+        "booking_id": 8,
+        "amount": 25000,
+        "status": "captured",
+        "totalprice": 21000
+      }
+    ]
+  },
+  "A9": {
+    "description": "ANOMALY: payments referencing a booking_id that does not exist",
+    "sql": "SELECT id, booking_id, amount, kind, status, paid_at\nFROM payments\nWHERE booking_id NOT IN (SELECT id FROM bookings)\nORDER BY id;",
+    "rows": [
+      {
+        "id": 7,
+        "booking_id": 15,
+        "amount": 4000,
+        "kind": "charge",
+        "status": "captured",
+        "paid_at": "2026-02-24 13:00"
+      }
+    ]
+  },
+  "A10": {
+    "description": "ANOMALY: bookings with more than one captured charge payment (double-charge)",
+    "sql": "SELECT id, booking_id, amount, kind, status, paid_at\nFROM payments p\nWHERE (SELECT COUNT(*) FROM payments p2 WHERE p2.booking_id = p.booking_id\n       AND p2.status = 'captured' AND p2.kind = 'charge') > 1\nORDER BY booking_id, id;",
+    "rows": [
+      {
+        "id": 2,
+        "booking_id": 2,
+        "amount": 7500,
+        "kind": "charge",
+        "status": "captured",
+        "paid_at": "2026-02-03 11:31"
+      },
+      {
+        "id": 3,
+        "booking_id": 2,
+        "amount": 7500,
+        "kind": "charge",
+        "status": "captured",
+        "paid_at": "2026-02-03 11:31"
+      }
+    ]
+  },
+  "A11": {
+    "description": "ANOMALY: status values \u2014 check for case inconsistency",
+    "sql": "SELECT DISTINCT status FROM bookings ORDER BY status;",
+    "rows": [
+      {
+        "status": "Confirmed"
+      },
+      {
+        "status": "cancelled"
+      },
+      {
+        "status": "confirmed"
+      }
+    ]
+  },
+  "A12": {
+    "description": "ANOMALY: messages referencing a guest_id that does not exist in guests table",
+    "sql": "SELECT id, guest_id, subject, created_at\nFROM messages\nWHERE guest_id NOT IN (SELECT id FROM guests)\nORDER BY id;",
+    "rows": [
+      {
+        "id": 3,
+        "guest_id": 99,
+        "subject": "Refund request",
+        "created_at": "2026-02-23 18:30"
+      }
+    ]
+  },
+  "A13": {
+    "description": "ANOMALY: bookings with depositpaid=true but no captured payment record",
+    "sql": "SELECT b.id AS booking_id, b.room_id, b.guest_id,\n       b.checkin, b.checkout, b.totalprice,\n       b.depositpaid, b.status\nFROM bookings b\nWHERE b.depositpaid = 1\n  AND NOT EXISTS (\n      SELECT 1 FROM payments p\n      WHERE p.booking_id = b.id AND p.status = 'captured'\n  )\nORDER BY b.id;",
+    "rows": [
+      {
+        "booking_id": 7,
+        "room_id": 2,
+        "guest_id": 42,
+        "checkin": "2026-03-18",
+        "checkout": "2026-03-21",
+        "totalprice": 12000,
+        "depositpaid": 1,
+        "status": "confirmed"
+      },
+      {
+        "booking_id": 11,
+        "room_id": 6,
+        "guest_id": 6,
+        "checkin": "2026-03-12",
+        "checkout": "2026-03-13",
+        "totalprice": 4000,
+        "depositpaid": 1,
+        "status": "confirmed"
+      }
+    ]
+  },
+  "A14": {
+    "description": "ANOMALY: captured payment total does not match booking totalprice",
+    "sql": "SELECT b.id AS booking_id, b.checkin, b.checkout,\n       b.totalprice AS booked_price,\n       SUM(p.amount) AS total_paid\nFROM bookings b\nJOIN payments p ON p.booking_id = b.id AND p.status = 'captured'\nGROUP BY b.id, b.checkin, b.checkout, b.totalprice\nHAVING SUM(p.amount) != b.totalprice\nORDER BY b.id;",
+    "rows": [
+      {
+        "booking_id": 2,
+        "checkin": "2026-03-12",
+        "checkout": "2026-03-15",
+        "booked_price": 7500,
+        "total_paid": 15000
+      },
+      {
+        "booking_id": 8,
+        "checkin": "2026-03-25",
+        "checkout": "2026-03-28",
+        "booked_price": 21000,
+        "total_paid": 25000
+      }
+    ]
+  }
+}
