@@ -1,0 +1,28 @@
+============================= test session starts =============================
+platform win32 -- Python 3.14.4, pytest-9.2.0, pluggy-1.7.0 -- C:\Program Files\Python314\python.exe
+cachedir: .pytest_cache
+metadata: {'Python': '3.14.4', 'Platform': 'Windows-11-10.0.26300-SP0', 'Packages': {'pytest': '9.2.0', 'pluggy': '1.7.0'}, 'Plugins': {'html': '4.2.0', 'metadata': '3.1.1'}, 'JAVA_HOME': 'C:\\Program Files\\Eclipse Adoptium\\jdk-17.0.15.6-hotspot\\'}
+rootdir: C:\Users\HP\OneDrive\Desktop\Algohire
+plugins: html-4.2.0, metadata-3.1.1
+collecting ... collected 18 items
+
+automation/test_tc06_booking_validation.py::TestBookingValidation::test_reservation_page_shows_room_details PASSED [  5%]
+automation/test_tc06_booking_validation.py::TestBookingValidation::test_reservation_page_shows_price_summary PASSED [ 11%]
+automation/test_tc06_booking_validation.py::TestBookingValidation::test_empty_submit_shows_firstname_error PASSED [ 16%]
+automation/test_tc06_booking_validation.py::TestBookingValidation::test_empty_submit_shows_phone_size_error PASSED [ 22%]
+automation/test_tc06_booking_validation.py::TestBookingValidation::test_empty_submit_shows_email_error PASSED [ 27%]
+automation/test_tc06_booking_validation.py::TestBookingValidation::test_empty_submit_does_not_create_booking PASSED [ 33%]
+automation/test_tc06_booking_validation.py::TestBookingValidation::test_short_phone_shows_size_error PASSED [ 38%]
+automation/test_tc06_booking_validation.py::TestBookingValidation::test_short_phone_does_not_create_booking PASSED [ 44%]
+automation/test_tc06_booking_validation.py::TestBookingValidation::test_invalid_email_shows_error PASSED [ 50%]
+automation/test_tc12_booking_creation.py::TestBookingCreation::test_reservation_page_loads_with_reserve_button PASSED [ 55%]
+automation/test_tc12_booking_creation.py::TestBookingCreation::test_price_summary_shows_correct_total PASSED [ 61%]
+automation/test_tc12_booking_creation.py::TestBookingCreation::test_booking_form_appears_after_reserve_now_click PASSED [ 66%]
+automation/test_tc12_booking_creation.py::TestBookingCreation::test_valid_booking_shows_confirmation PASSED [ 72%]
+automation/test_tc12_booking_creation.py::TestBookingCreation::test_booking_confirmation_contains_dates SKIPPED [ 77%]
+automation/test_tc29_admin_login.py::TestAdminLogin::test_wrong_password_shows_invalid_credentials PASSED [ 83%]
+automation/test_tc29_admin_login.py::TestAdminLogin::test_wrong_password_does_not_show_admin_content PASSED [ 88%]
+automation/test_tc29_admin_login.py::TestAdminLogin::test_empty_credentials_rejected PASSED [ 94%]
+automation/test_tc29_admin_login.py::TestAdminLogin::test_valid_credentials_redirect_to_rooms PASSED [100%]
+
+================== 17 passed, 1 skipped in 151.80s (0:02:31) ==================
