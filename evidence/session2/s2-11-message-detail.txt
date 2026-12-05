@@ -1,0 +1,28 @@
+Restful Booker Platform Demo
+Rooms
+Report
+Branding
+Messages 1
+Front Page
+Logout
+
+Name
+
+Subject
+
+James Dean
+Booking enquiry
+Test Agent
+You have a new booking!
+
+From: James Dean
+
+Phone: 01402 619211
+
+Email: james@email.com
+
+Booking enquiry
+
+I would like to book a room at your place
+
+Close
