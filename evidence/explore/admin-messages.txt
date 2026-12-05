@@ -1,0 +1,22 @@
+Restful Booker Platform Demo
+Rooms
+Report
+Branding
+Messages 5
+Front Page
+Logout
+
+Name
+
+Subject
+
+Alexis
+Consulta general
+Alexis
+Prueba phone con letras
+123456789
+Prueba name con numeros
+Alexis
+Prueba email inválido
+NOOKALA MOUNIKA
+You have a new booking!

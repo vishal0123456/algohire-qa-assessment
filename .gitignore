@@ -1,0 +1,19 @@
+# Secrets and tokens — never commit
+*.token
+.env
+.env.*
+!automation/.env.example
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+venv/
+.venv/
+
+# Node (if used)
+node_modules/
+
+# OS cruft
+Thumbs.db
+.DS_Store

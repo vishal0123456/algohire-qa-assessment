@@ -1,0 +1,3 @@
+200 POST https://automationintesting.online/ui-api/auth/validate
+200 GET https://automationintesting.online/ui-api/message/count
+200 GET https://automationintesting.online/ui-api/branding

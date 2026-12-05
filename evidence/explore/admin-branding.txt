@@ -1,0 +1,33 @@
+Restful Booker Platform Demo
+Rooms
+Report
+Branding
+Messages 5
+Front Page
+Logout
+B&B details
+Name
+Logo
+Description
+
+
+Map details
+Latitude
+Longitude
+Directions
+
+
+Contact details
+Name
+Phone
+Email
+
+
+Address details
+Line 1
+Line 2
+Post Town
+County
+Post Code
+
+Submit

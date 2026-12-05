@@ -1,0 +1,82 @@
+Restful Booker Platform Demo
+Rooms
+Report
+Branding
+Messages 4
+Front Page
+Logout
+
+Room #
+
+Type
+
+Accessible
+
+Price
+
+Room details
+
+101
+Single
+true
+100
+TV, WiFi, Safe
+102
+Double
+true
+150
+TV, Radio, Safe
+103
+Suite
+true
+225
+Radio, WiFi, Safe
+105
+Single
+false
+99
+WiFi, TV, Radio, Refreshments, Safe, Views
+101
+Double
+false
+150
+WiFi, TV, Radio, Refreshments, Safe, Views
+100
+Single
+true
+100
+TV
+we
+Single
+true
+12
+WiFi
+105
+Single
+false
+99
+WiFi, TV, Radio, Refreshments, Safe, Views
+100
+Single
+false
+12
+WiFi
+101
+Double
+false
+150
+WiFi, TV, Radio, Refreshments, Safe, Views
+Single
+Twin
+Double
+Family
+Suite
+false
+true
+WiFi
+TV
+Radio
+Refreshments
+Safe
+Views
+Create
