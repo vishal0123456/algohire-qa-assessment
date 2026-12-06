@@ -1,130 +1,129 @@
-# Walkthrough Video Script — ≤ 3 Minutes
+# Walkthrough Video Script — Full Word-for-Word Guide
 
-**What to show (per the assessment):**
-1. Run the chained API flow live and explain its assertions
-2. Reproduce the most important bug
-
-Record your screen with microphone. Keep it conversational. Under 3 minutes.
+**Target duration:** 2 min 30 sec – 3 min 00 sec
+**Two parts:** (1) Chained API flow in Postman, (2) BUG-08 in browser DevTools
 
 ---
 
-## PART 1 — Chained API Flow (~90 seconds)
+## SETUP BEFORE RECORDING
 
-**Setup before recording:**
-- Open Postman and import `api/collection.json`
-- Set environment variable `adminPass` to `password123`
-- Have the Runner or the collection open
-
----
-
-**[Screen: Postman collection open, folder "Chained Lifecycle" visible]**
-
-> "I'll run the 7-step booking lifecycle I built for Part 4.
-> The idea is that every step uses the output of the previous one —
-> the token from step 1 is used in steps 3, 4, 5, and 6,
-> and the booking ID from step 2 is used in every step after that.
-> Nothing is hardcoded."
-
-**[Click on request 02 — POST /auth]**
-
-> "Step 1 is auth. I'm posting to /auth with the credentials from
-> environment variables — not hardcoded in the collection.
-> The test script reads the token from the response body
-> and stores it in a collection variable called token."
-
-**[Send request 02, show response: 200, token in body]**
-
-> "200, token returned. The test passes — token is now stored."
-
-**[Click on request 08 — POST /booking create]**
-
-> "Step 2 creates a booking with synthetic data — QAChainTest, AlgohireQA,
-> check-in 2027-03-01, check-out 03.
-> The assertion checks the response is 200, the body has a bookingid,
-> and all the fields I sent are echoed back correctly.
-> The bookingid is stored as a variable for the next steps."
-
-**[Send request 08, show response: 200, bookingid in body]**
-
-> "200, bookingid stored. I'll skip to the interesting ones."
-
-**[Click request 10 — PUT full update]**
-
-> "Step 4 is a full update. Notice the Cookie header — it's
-> token equals the variable, not a hardcoded value.
-> The assertions check firstname changed to QAUpdatedGuest,
-> totalprice changed to 350, and checkout moved to the 5th."
-
-**[Send, show 200 response with updated fields]**
-
-**[Click request 12 — DELETE]**
-
-> "Step 6 is delete. This is worth calling out — the API returns
-> 201 Created on a successful delete. That's a documentation difference.
-> The test asserts 201 and body equals 'Created'."
-
-**[Send, show 201 response]**
-
-**[Click request 13 — GET confirm gone]**
-
-> "Step 7 confirms deletion. We expect 404.
-> If the booking still existed this would fail. We get 404 — it's gone."
-
-**[Send, show 404]**
-
-> "All 7 steps passed. The chain proves create, read, update,
-> partial update, delete, and confirm — end to end, in one run."
+1. Open Postman desktop app
+2. Import `api/collection.json`
+3. Import `api/environment.json`
+4. Set `adminPass` = `password123` in environment Current Value (not Initial Value)
+5. Open Chrome at: `https://automationintesting.online/reservation/1?checkin=2027-01-05&checkout=2027-01-07`
+6. Press Win+G to prepare screen recorder
 
 ---
 
-## PART 2 — Most Important Bug: BUG-08 (~60 seconds)
+## PART 1 — CHAINED API FLOW (~90 seconds)
 
-**[Screen: browser open to automationintesting.online/reservation/1?checkin=2027-01-05&checkout=2027-01-07]**
+**[Show Postman, collection visible in sidebar]**
 
-> "The most important bug I found is BUG-08 — the room detail API
-> endpoint returns a 500 error on every call, but the page looks fine.
-> I'll show you."
-
-**[Open DevTools, go to Network tab, reload the page]**
-
-> "Watch the network tab while the page loads.
-> The page renders — room name, features, calendar, price summary.
-> Everything looks normal to the guest."
-
-**[Filter network by '/ui-api/room/1']**
-
-> "But look at this request — GET /ui-api/room/1 — the response is 500.
-> Internal Server Error. Here's the body:"
-
-**[Click on the request, show Response tab]**
-
-> "timestamp, status 500, error Internal Server Error, path /room/1.
-> The page is working because it falls back to cached data from
-> the room list endpoint — which does work.
-> But the detail endpoint is broken for every room ID I tested.
->
-> Why does this matter? If the cache is ever invalidated,
-> every reservation page breaks silently. Admin updates to rooms
-> may never reach the reservation page. And this error is completely
-> invisible — no alert, no monitoring, nothing — unless you check the network tab.
->
-> I reproduced this across rooms 1 and 2, across four separate requests
-> over 30 minutes. It's a persistent defect, not a transient one."
+INTRO:
+"Hi, I'm submitting my QA engineer assessment for Algohire.
+I'll run my chained API flow and then reproduce my most important bug."
 
 ---
 
-## Closing (~10 seconds)
+**[Click: 02 Auth - POST /auth valid credentials]**
 
-> "All findings have evidence in the repository —
-> screenshots, API responses, and SQL query outputs.
-> Nothing is fabricated. Thank you."
+"Step one is authentication. Credentials come from environment variables — not hardcoded.
+The test script reads the token and stores it automatically."
+
+**[Click Send → show 200 + token in body]**
+
+"200 OK. Token stored."
 
 ---
 
-## Tips for recording
+**[Click: 08 Chain Step 1 - POST /booking create]**
 
-- Use Chrome or Edge (not Playwright headless) for the live recording
-- For Postman: use the desktop app, not the web version
-- Keep mouse movements deliberate — hover over key parts before clicking
-- If a request times out, say so and move on — that's fine
-- Total target: 2 min 30 sec to 3 min 00 sec
+"Step two creates a booking with synthetic test data.
+The bookingid from this response is stored and used in every step after."
+
+**[Click Send → show 200 + bookingid in body]**
+
+"200. Booking created. bookingid stored."
+
+---
+
+**[Click: 09 Chain Step 2 - GET /booking/{bookingId} read back]**
+
+"Step three reads it back — every field is asserted against what we sent."
+
+**[Click Send → show 200 + firstname: QAChainTest]**
+
+"200. All fields match."
+
+---
+
+**[Click: 10 Chain Step 3 - PUT /booking/{bookingId} full update]**
+
+"Step four — full update. The Cookie header uses the token variable from step one.
+Without it this returns 403."
+
+**[Click Send → show 200 + updated fields]**
+
+"200. Fields updated, all assertions green."
+
+---
+
+**[Click: 12 Chain Step 5 - DELETE /booking/{bookingId}]**
+
+"Step six — delete. Worth noting: the API returns 201 Created on a successful delete.
+That's one of six documentation differences I found. Standard REST would be 204."
+
+**[Click Send → show 201 + body says "Created"]**
+
+"201. Unusual but the test asserts exactly that."
+
+---
+
+**[Click: 13 Chain Step 6 - GET /booking/{bookingId} confirm deleted (expect 404)]**
+
+"Final step — confirm it's gone. Expecting 404."
+
+**[Click Send → show 404]**
+
+"404. Booking deleted. Seven steps, all passed, booking ID never hardcoded once."
+
+---
+
+## PART 2 — BUG-08 (~60 seconds)
+
+**[Switch to Chrome — reservation page already open]**
+
+"Now BUG-08 — my most important finding — completely invisible to the guest."
+
+"This reservation page looks perfect. Room details, calendar, price summary."
+
+**[Press F12 → Network tab]**
+
+"I'll open DevTools and check what the server actually returned."
+
+**[Press Ctrl+R to reload, then type 'room/1' in the filter box]**
+
+"Filtering for the room detail API call."
+
+**[Click the /ui-api/room/1 request → Response tab]**
+
+"Here it is. GET /ui-api/room/1."
+
+"The server returned HTTP 500 — Internal Server Error."
+
+"Status 500. But the page looks completely normal. No error shown to the guest."
+
+"Why? The page falls back to cached data from the room list endpoint.
+So it renders — but from stale data. Admin updates to rooms never reach this page."
+
+"I reproduced this across rooms 1 and 2, four requests over 30 minutes. Persistent defect."
+
+---
+
+## OUTRO
+
+"All findings have evidence in the repository — screenshots, API responses, SQL query outputs.
+Nothing is fabricated. Thanks."
+
+**[Stop recording]**
