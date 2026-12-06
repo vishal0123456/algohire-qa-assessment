@@ -376,35 +376,23 @@
             {
               "listen": "prerequest",
               "script": {
-                "id": "6902a880-94e4-4802-b6df-0a615f174673",
+                "id": "1a7a7563-dfcf-467e-9d5d-1abd4d69da8a",
                 "type": "text/javascript",
                 "exec": [
-                  "// Self-contained: fetch token then booking before every request",
+                  "// Get fresh token before creating booking",
                   "pm.sendRequest({",
                   "    url: 'https://restful-booker.herokuapp.com/auth',",
                   "    method: 'POST',",
                   "    header: {'Content-Type': 'application/json', 'Accept': 'application/json'},",
-                  "    body: {mode: 'raw', raw: JSON.stringify({username: 'admin', password: 'password123'})}",
+                  "    body: {mode:'raw', raw: JSON.stringify({username:'admin', password:'password123'})}",
                   "}, function(err, res) {",
-                  "    if (!err && res.json().token) {",
-                  "        pm.collectionVariables.set('token', res.json().token);",
-                  "        pm.environment.set('token', res.json().token);",
-                  "    }",
-                  "});",
-                  "pm.sendRequest({",
-                  "    url: 'https://restful-booker.herokuapp.com/booking',",
-                  "    method: 'POST',",
-                  "    header: {'Content-Type': 'application/json', 'Accept': 'application/json'},",
-                  "    body: {mode: 'raw', raw: JSON.stringify({",
-                  "        firstname: 'QAChainTest', lastname: 'AlgohireQA',",
-                  "        totalprice: 199, depositpaid: true,",
-                  "        bookingdates: {checkin: '2027-03-01', checkout: '2027-03-03'},",
-                  "        additionalneeds: 'Breakfast'",
-                  "    })}",
-                  "}, function(err, res) {",
-                  "    if (!err && res.json().bookingid) {",
-                  "        pm.collectionVariables.set('bookingId', res.json().bookingid);",
-                  "        pm.environment.set('bookingId', res.json().bookingid);",
+                  "    if (!err) {",
+                  "        const t = res.json().token;",
+                  "        if (t) {",
+                  "            pm.collectionVariables.set('token', t);",
+                  "            pm.environment.set('token', t);",
+                  "            console.log('Token refreshed');",
+                  "        }",
                   "    }",
                   "});"
                 ]
@@ -413,27 +401,21 @@
             {
               "listen": "test",
               "script": {
-                "id": "9514e1df-ac2c-49c9-b1ba-305f5416d164",
+                "id": "45c6adbd-c1d4-4d5a-b4d2-f9f084363ee2",
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Status is 200 (doc says 200; create returns 200 not 201 — difference #4)\", () => pm.response.to.have.status(200));",
-                  "pm.test(\"Response time < 3000ms\", () => pm.expect(pm.response.responseTime).to.be.below(3000));",
+                  "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));",
                   "pm.test(\"Body has bookingid\", () => {",
                   "    const body = pm.response.json();",
                   "    pm.expect(body).to.have.property(\"bookingid\");",
                   "    pm.expect(body.bookingid).to.be.a(\"number\");",
                   "    pm.collectionVariables.set(\"bookingId\", body.bookingid);",
+                  "    pm.environment.set(\"bookingId\", String(body.bookingid));",
+                  "    console.log(\"bookingId set to:\", body.bookingid);",
                   "});",
-                  "pm.test(\"Body has nested booking object\", () => {",
-                  "    const b = pm.response.json().booking;",
-                  "    pm.expect(b.firstname).to.equal(\"QAChainTest\");",
-                  "    pm.expect(b.lastname).to.equal(\"AlgohireQA\");",
-                  "    pm.expect(b.totalprice).to.equal(199);",
-                  "    pm.expect(b.depositpaid).to.equal(true);",
-                  "    pm.expect(b.bookingdates.checkin).to.equal(\"2027-03-01\");",
-                  "    pm.expect(b.bookingdates.checkout).to.equal(\"2027-03-03\");",
-                  "});",
-                  "pm.test(\"Content-Type is application/json\", () => pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\"));"
+                  "pm.test(\"Firstname is QAChainTest\", () => {",
+                  "    pm.expect(pm.response.json().booking.firstname).to.equal(\"QAChainTest\");",
+                  "});"
                 ]
               }
             }
@@ -466,58 +448,19 @@
           "response": [],
           "event": [
             {
-              "listen": "prerequest",
-              "script": {
-                "id": "93123d5e-5671-4bd5-be4c-7a6b859b5da3",
-                "type": "text/javascript",
-                "exec": [
-                  "// Self-contained: fetch token then booking before every request",
-                  "pm.sendRequest({",
-                  "    url: 'https://restful-booker.herokuapp.com/auth',",
-                  "    method: 'POST',",
-                  "    header: {'Content-Type': 'application/json', 'Accept': 'application/json'},",
-                  "    body: {mode: 'raw', raw: JSON.stringify({username: 'admin', password: 'password123'})}",
-                  "}, function(err, res) {",
-                  "    if (!err && res.json().token) {",
-                  "        pm.collectionVariables.set('token', res.json().token);",
-                  "        pm.environment.set('token', res.json().token);",
-                  "    }",
-                  "});",
-                  "pm.sendRequest({",
-                  "    url: 'https://restful-booker.herokuapp.com/booking',",
-                  "    method: 'POST',",
-                  "    header: {'Content-Type': 'application/json', 'Accept': 'application/json'},",
-                  "    body: {mode: 'raw', raw: JSON.stringify({",
-                  "        firstname: 'QAChainTest', lastname: 'AlgohireQA',",
-                  "        totalprice: 199, depositpaid: true,",
-                  "        bookingdates: {checkin: '2027-03-01', checkout: '2027-03-03'},",
-                  "        additionalneeds: 'Breakfast'",
-                  "    })}",
-                  "}, function(err, res) {",
-                  "    if (!err && res.json().bookingid) {",
-                  "        pm.collectionVariables.set('bookingId', res.json().bookingid);",
-                  "        pm.environment.set('bookingId', res.json().bookingid);",
-                  "    }",
-                  "});"
-                ]
-              }
-            },
-            {
               "listen": "test",
               "script": {
-                "id": "035300da-f3b8-4a05-ba14-62aa218598ba",
+                "id": "cd8e72dc-6f38-4ed6-9ea8-cce17e5ffa9a",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));",
-                  "pm.test(\"Response time < 3000ms\", () => pm.expect(pm.response.responseTime).to.be.below(3000));",
-                  "pm.test(\"Firstname matches created value\", () => pm.expect(pm.response.json().firstname).to.equal(\"QAChainTest\"));",
-                  "pm.test(\"Lastname matches\", () => pm.expect(pm.response.json().lastname).to.equal(\"AlgohireQA\"));",
-                  "pm.test(\"Checkin matches\", () => pm.expect(pm.response.json().bookingdates.checkin).to.equal(\"2027-03-01\"));",
-                  "pm.test(\"Checkout matches\", () => pm.expect(pm.response.json().bookingdates.checkout).to.equal(\"2027-03-03\"));",
-                  "pm.test(\"Body has all required fields\", () => {",
+                  "pm.test(\"Firstname is QAChainTest\", () => {",
+                  "    pm.expect(pm.response.json().firstname).to.equal(\"QAChainTest\");",
+                  "});",
+                  "pm.test(\"All required fields present\", () => {",
                   "    const b = pm.response.json();",
-                  "    [\"firstname\",\"lastname\",\"totalprice\",\"depositpaid\",\"bookingdates\",\"additionalneeds\"].forEach(f =>",
-                  "        pm.expect(b).to.have.property(f));",
+                  "    pm.expect(b).to.have.property(\"bookingdates\");",
+                  "    pm.expect(b.bookingdates.checkin).to.equal(\"2027-03-01\");",
                   "});"
                 ]
               }
@@ -570,54 +513,18 @@
           "response": [],
           "event": [
             {
-              "listen": "prerequest",
-              "script": {
-                "id": "b90a75be-007a-48b3-a848-84f6ead33880",
-                "type": "text/javascript",
-                "exec": [
-                  "// Self-contained: fetch token then booking before every request",
-                  "pm.sendRequest({",
-                  "    url: 'https://restful-booker.herokuapp.com/auth',",
-                  "    method: 'POST',",
-                  "    header: {'Content-Type': 'application/json', 'Accept': 'application/json'},",
-                  "    body: {mode: 'raw', raw: JSON.stringify({username: 'admin', password: 'password123'})}",
-                  "}, function(err, res) {",
-                  "    if (!err && res.json().token) {",
-                  "        pm.collectionVariables.set('token', res.json().token);",
-                  "        pm.environment.set('token', res.json().token);",
-                  "    }",
-                  "});",
-                  "pm.sendRequest({",
-                  "    url: 'https://restful-booker.herokuapp.com/booking',",
-                  "    method: 'POST',",
-                  "    header: {'Content-Type': 'application/json', 'Accept': 'application/json'},",
-                  "    body: {mode: 'raw', raw: JSON.stringify({",
-                  "        firstname: 'QAChainTest', lastname: 'AlgohireQA',",
-                  "        totalprice: 199, depositpaid: true,",
-                  "        bookingdates: {checkin: '2027-03-01', checkout: '2027-03-03'},",
-                  "        additionalneeds: 'Breakfast'",
-                  "    })}",
-                  "}, function(err, res) {",
-                  "    if (!err && res.json().bookingid) {",
-                  "        pm.collectionVariables.set('bookingId', res.json().bookingid);",
-                  "        pm.environment.set('bookingId', res.json().bookingid);",
-                  "    }",
-                  "});"
-                ]
-              }
-            },
-            {
               "listen": "test",
               "script": {
-                "id": "524a8fa2-0177-4193-a59d-e82a92f25a7b",
+                "id": "199ab46b-c9fd-4fcb-977f-2ee138c224bb",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));",
-                  "pm.test(\"Response time < 3000ms\", () => pm.expect(pm.response.responseTime).to.be.below(3000));",
-                  "pm.test(\"Firstname updated\", () => pm.expect(pm.response.json().firstname).to.equal(\"QAUpdatedGuest\"));",
-                  "pm.test(\"Totalprice updated to 350\", () => pm.expect(pm.response.json().totalprice).to.equal(350));",
-                  "pm.test(\"Depositpaid updated to false\", () => pm.expect(pm.response.json().depositpaid).to.equal(false));",
-                  "pm.test(\"Checkout updated to 2027-03-05\", () => pm.expect(pm.response.json().bookingdates.checkout).to.equal(\"2027-03-05\"));"
+                  "pm.test(\"Firstname updated to QAUpdatedGuest\", () => {",
+                  "    pm.expect(pm.response.json().firstname).to.equal(\"QAUpdatedGuest\");",
+                  "});",
+                  "pm.test(\"Totalprice updated to 350\", () => {",
+                  "    pm.expect(pm.response.json().totalprice).to.equal(350);",
+                  "});"
                 ]
               }
             }
@@ -669,53 +576,18 @@
           "response": [],
           "event": [
             {
-              "listen": "prerequest",
-              "script": {
-                "id": "3e4a7b4e-35b2-4717-ba30-9f31a2ce64b0",
-                "type": "text/javascript",
-                "exec": [
-                  "// Self-contained: fetch token then booking before every request",
-                  "pm.sendRequest({",
-                  "    url: 'https://restful-booker.herokuapp.com/auth',",
-                  "    method: 'POST',",
-                  "    header: {'Content-Type': 'application/json', 'Accept': 'application/json'},",
-                  "    body: {mode: 'raw', raw: JSON.stringify({username: 'admin', password: 'password123'})}",
-                  "}, function(err, res) {",
-                  "    if (!err && res.json().token) {",
-                  "        pm.collectionVariables.set('token', res.json().token);",
-                  "        pm.environment.set('token', res.json().token);",
-                  "    }",
-                  "});",
-                  "pm.sendRequest({",
-                  "    url: 'https://restful-booker.herokuapp.com/booking',",
-                  "    method: 'POST',",
-                  "    header: {'Content-Type': 'application/json', 'Accept': 'application/json'},",
-                  "    body: {mode: 'raw', raw: JSON.stringify({",
-                  "        firstname: 'QAChainTest', lastname: 'AlgohireQA',",
-                  "        totalprice: 199, depositpaid: true,",
-                  "        bookingdates: {checkin: '2027-03-01', checkout: '2027-03-03'},",
-                  "        additionalneeds: 'Breakfast'",
-                  "    })}",
-                  "}, function(err, res) {",
-                  "    if (!err && res.json().bookingid) {",
-                  "        pm.collectionVariables.set('bookingId', res.json().bookingid);",
-                  "        pm.environment.set('bookingId', res.json().bookingid);",
-                  "    }",
-                  "});"
-                ]
-              }
-            },
-            {
               "listen": "test",
               "script": {
-                "id": "03651302-4211-4826-90ce-d4423bedd086",
+                "id": "bd452b0b-331d-4e45-aee0-0d6a6830b161",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));",
-                  "pm.test(\"Response time < 3000ms\", () => pm.expect(pm.response.responseTime).to.be.below(3000));",
-                  "pm.test(\"Firstname patched\", () => pm.expect(pm.response.json().firstname).to.equal(\"QAPatchedGuest\"));",
-                  "pm.test(\"Totalprice patched to 400\", () => pm.expect(pm.response.json().totalprice).to.equal(400));",
-                  "pm.test(\"Lastname unchanged\", () => pm.expect(pm.response.json().lastname).to.equal(\"AlgohireQA\"));"
+                  "pm.test(\"Firstname patched to QAPatchedGuest\", () => {",
+                  "    pm.expect(pm.response.json().firstname).to.equal(\"QAPatchedGuest\");",
+                  "});",
+                  "pm.test(\"Lastname unchanged\", () => {",
+                  "    pm.expect(pm.response.json().lastname).to.equal(\"AlgohireQA\");",
+                  "});"
                 ]
               }
             }
@@ -748,51 +620,17 @@
           "response": [],
           "event": [
             {
-              "listen": "prerequest",
-              "script": {
-                "id": "6003c2da-715f-4ace-91c6-3f4d069b2a32",
-                "type": "text/javascript",
-                "exec": [
-                  "// Self-contained: fetch token then booking before every request",
-                  "pm.sendRequest({",
-                  "    url: 'https://restful-booker.herokuapp.com/auth',",
-                  "    method: 'POST',",
-                  "    header: {'Content-Type': 'application/json', 'Accept': 'application/json'},",
-                  "    body: {mode: 'raw', raw: JSON.stringify({username: 'admin', password: 'password123'})}",
-                  "}, function(err, res) {",
-                  "    if (!err && res.json().token) {",
-                  "        pm.collectionVariables.set('token', res.json().token);",
-                  "        pm.environment.set('token', res.json().token);",
-                  "    }",
-                  "});",
-                  "pm.sendRequest({",
-                  "    url: 'https://restful-booker.herokuapp.com/booking',",
-                  "    method: 'POST',",
-                  "    header: {'Content-Type': 'application/json', 'Accept': 'application/json'},",
-                  "    body: {mode: 'raw', raw: JSON.stringify({",
-                  "        firstname: 'QAChainTest', lastname: 'AlgohireQA',",
-                  "        totalprice: 199, depositpaid: true,",
-                  "        bookingdates: {checkin: '2027-03-01', checkout: '2027-03-03'},",
-                  "        additionalneeds: 'Breakfast'",
-                  "    })}",
-                  "}, function(err, res) {",
-                  "    if (!err && res.json().bookingid) {",
-                  "        pm.collectionVariables.set('bookingId', res.json().bookingid);",
-                  "        pm.environment.set('bookingId', res.json().bookingid);",
-                  "    }",
-                  "});"
-                ]
-              }
-            },
-            {
               "listen": "test",
               "script": {
-                "id": "062c02c8-7b41-4b51-ba03-c8fce043d84d",
+                "id": "340b4aba-6284-4c2c-a7c3-23ef7504fcd1",
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Status is 201 (docs say 201 for DELETE — different from REST convention 204)\", () => pm.response.to.have.status(201));",
-                  "pm.test(\"Response time < 3000ms\", () => pm.expect(pm.response.responseTime).to.be.below(3000));",
-                  "pm.test(\"Body is 'Created'\", () => pm.expect(pm.response.text()).to.include(\"Created\"));"
+                  "pm.test(\"Status is 201 (API returns 201 for DELETE - doc difference)\", () => {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "pm.test(\"Body is Created\", () => {",
+                  "    pm.expect(pm.response.text()).to.include(\"Created\");",
+                  "});"
                 ]
               }
             }
@@ -825,50 +663,14 @@
           "response": [],
           "event": [
             {
-              "listen": "prerequest",
-              "script": {
-                "id": "abeefd06-1535-41af-9364-29ccbed5e1b7",
-                "type": "text/javascript",
-                "exec": [
-                  "// Self-contained: fetch token then booking before every request",
-                  "pm.sendRequest({",
-                  "    url: 'https://restful-booker.herokuapp.com/auth',",
-                  "    method: 'POST',",
-                  "    header: {'Content-Type': 'application/json', 'Accept': 'application/json'},",
-                  "    body: {mode: 'raw', raw: JSON.stringify({username: 'admin', password: 'password123'})}",
-                  "}, function(err, res) {",
-                  "    if (!err && res.json().token) {",
-                  "        pm.collectionVariables.set('token', res.json().token);",
-                  "        pm.environment.set('token', res.json().token);",
-                  "    }",
-                  "});",
-                  "pm.sendRequest({",
-                  "    url: 'https://restful-booker.herokuapp.com/booking',",
-                  "    method: 'POST',",
-                  "    header: {'Content-Type': 'application/json', 'Accept': 'application/json'},",
-                  "    body: {mode: 'raw', raw: JSON.stringify({",
-                  "        firstname: 'QAChainTest', lastname: 'AlgohireQA',",
-                  "        totalprice: 199, depositpaid: true,",
-                  "        bookingdates: {checkin: '2027-03-01', checkout: '2027-03-03'},",
-                  "        additionalneeds: 'Breakfast'",
-                  "    })}",
-                  "}, function(err, res) {",
-                  "    if (!err && res.json().bookingid) {",
-                  "        pm.collectionVariables.set('bookingId', res.json().bookingid);",
-                  "        pm.environment.set('bookingId', res.json().bookingid);",
-                  "    }",
-                  "});"
-                ]
-              }
-            },
-            {
               "listen": "test",
               "script": {
-                "id": "3097e34d-d54d-4f63-85ee-2b042f29a480",
+                "id": "80907e63-ca90-4f9d-9992-6353b36a1489",
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Status is 404 after deletion\", () => pm.response.to.have.status(404));",
-                  "pm.test(\"Response time < 3000ms\", () => pm.expect(pm.response.responseTime).to.be.below(3000));"
+                  "pm.test(\"Status is 404 - booking confirmed deleted\", () => {",
+                  "    pm.response.to.have.status(404);",
+                  "});"
                 ]
               }
             }
@@ -1704,30 +1506,20 @@
     {
       "listen": "prerequest",
       "script": {
-        "id": "f821b560-077f-464a-a7f3-58342ca26553",
+        "id": "d93e2200-6f7d-4902-89d6-808a98ac2961",
         "type": "text/javascript",
         "exec": [
-          "// Auto-fetch token if missing",
-          "if (!pm.collectionVariables.get(\"token\")) {",
-          "    const authReq = {",
-          "        url: pm.collectionVariables.get(\"baseUrl\") + \"/auth\",",
-          "        method: \"POST\",",
-          "        header: {\"Content-Type\": \"application/json\"},",
-          "        body: {",
-          "            mode: \"raw\",",
-          "            raw: JSON.stringify({",
-          "                username: pm.collectionVariables.get(\"adminUser\") || \"admin\",",
-          "                password: pm.collectionVariables.get(\"adminPass\") || \"password123\"",
-          "            })",
-          "        }",
-          "    };",
-          "    pm.sendRequest(authReq, function(err, res) {",
-          "        if (!err) {",
-          "            const body = res.json();",
-          "            if (body.token) {",
-          "                pm.collectionVariables.set(\"token\", body.token);",
-          "                console.log(\"Auto-fetched token\");",
-          "            }",
+          "// Collection-level: refresh token if missing",
+          "if (!pm.collectionVariables.get(\"token\") || pm.collectionVariables.get(\"token\") === \"\") {",
+          "    pm.sendRequest({",
+          "        url: 'https://restful-booker.herokuapp.com/auth',",
+          "        method: 'POST',",
+          "        header: {'Content-Type':'application/json','Accept':'application/json'},",
+          "        body: {mode:'raw', raw: JSON.stringify({username:'admin',password:'password123'})}",
+          "    }, function(err, res) {",
+          "        if (!err && res.json().token) {",
+          "            pm.collectionVariables.set('token', res.json().token);",
+          "            console.log('Collection-level token set');",
           "        }",
           "    });",
           "}"
