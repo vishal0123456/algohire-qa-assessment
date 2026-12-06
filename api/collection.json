@@ -1,6 +1,6 @@
 {
   "info": {
-    "_postman_id": "2c75b152-4e3d-46cf-96dd-c9fdb8450613",
+    "_postman_id": "63f7bca1-29dd-4be4-b21d-7c942cd31d3c",
     "name": "Algohire QA \u2014 Restful-Booker API Tests",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
     "description": "QA assessment collection for Algohire Technologies.\n28 requests covering: health, auth (valid/invalid/missing), full CRUD chained lifecycle (7 steps), negative & edge cases, permissions, website-vs-API comparison, and cleanup.\nCredentials are stored in collection variables \u2014 never hardcoded.\nRun 'Auth - POST /auth valid credentials' first to populate {{token}}."
