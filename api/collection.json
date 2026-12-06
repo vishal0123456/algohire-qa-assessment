@@ -1,9 +1,9 @@
 {
   "info": {
-    "_postman_id": "63f7bca1-29dd-4be4-b21d-7c942cd31d3c",
-    "name": "Algohire QA \u2014 Restful-Booker API Tests",
+    "_postman_id": "958c0381-3309-466d-a5df-0dbd0dbc56b5",
+    "name": "Algohire QA — Restful-Booker API Tests",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
-    "description": "QA assessment collection for Algohire Technologies.\n28 requests covering: health, auth (valid/invalid/missing), full CRUD chained lifecycle (7 steps), negative & edge cases, permissions, website-vs-API comparison, and cleanup.\nCredentials are stored in collection variables \u2014 never hardcoded.\nRun 'Auth - POST /auth valid credentials' first to populate {{token}}."
+    "description": "QA assessment collection. 28 requests covering auth, full CRUD chained lifecycle (7 steps), negative/edge cases, permissions and website-vs-API comparison. Run request 02 first to get token."
   },
   "item": [
     {
@@ -16,7 +16,8 @@
             "header": [
               {
                 "key": "Accept",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               }
             ],
             "url": {
@@ -28,13 +29,14 @@
                 "ping"
               ]
             },
-            "description": "Verify the API is up. Docs say 200; actual returns 201 \u2014 documented difference #1."
+            "description": "Verify the API is up. Docs say 200; actual returns 201 — documented difference #1."
           },
           "response": [],
           "event": [
             {
               "listen": "test",
               "script": {
+                "id": "b67818ff-b26f-4176-820c-51ef9d73bf67",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"Status is 201 Created\", () => pm.response.to.have.status(201));",
@@ -43,7 +45,8 @@
                 ]
               }
             }
-          ]
+          ],
+          "_postman_id": "3c787e84-3d7c-4598-bdc6-63fafc91beee"
         },
         {
           "name": "02 Auth - POST /auth valid credentials",
@@ -52,7 +55,8 @@
             "header": [
               {
                 "key": "Content-Type",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               }
             ],
             "url": {
@@ -73,13 +77,14 @@
                 }
               }
             },
-            "description": "Obtain auth token. Credentials read from collection variables \u2014 never hardcoded."
+            "description": "Obtain auth token. Credentials read from collection variables — never hardcoded."
           },
           "response": [],
           "event": [
             {
               "listen": "test",
               "script": {
+                "id": "c31e0bad-49a5-4761-b788-62b99d79eb75",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));",
@@ -94,7 +99,8 @@
                 ]
               }
             }
-          ]
+          ],
+          "_postman_id": "b4feb578-a458-4197-9794-baf79e002883"
         },
         {
           "name": "03 Auth - POST /auth wrong password",
@@ -103,7 +109,8 @@
             "header": [
               {
                 "key": "Content-Type",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               }
             ],
             "url": {
@@ -131,9 +138,10 @@
             {
               "listen": "test",
               "script": {
+                "id": "d0d40f5c-fef9-46ca-a48c-2c41f4795ac7",
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Status is 200 (doc says 200 for bad creds \u2014 returns bad credentials in body)\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Status is 200 (doc says 200 for bad creds — returns bad credentials in body)\", () => pm.response.to.have.status(200));",
                   "pm.test(\"Body contains 'Bad credentials'\", () => {",
                   "    const body = pm.response.json();",
                   "    pm.expect(body.reason).to.equal(\"Bad credentials\");",
@@ -145,7 +153,8 @@
                 ]
               }
             }
-          ]
+          ],
+          "_postman_id": "1e50ca6b-c9e3-403f-9131-e93a4268c0e3"
         },
         {
           "name": "04 Auth - POST /auth missing password field",
@@ -154,7 +163,8 @@
             "header": [
               {
                 "key": "Content-Type",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               }
             ],
             "url": {
@@ -175,13 +185,14 @@
                 }
               }
             },
-            "description": "Missing password field: same response as wrong password \u2014 no distinction."
+            "description": "Missing password field: same response as wrong password — no distinction."
           },
           "response": [],
           "event": [
             {
               "listen": "test",
               "script": {
+                "id": "73d1e2af-6ed7-4489-9f72-312c81b7a8f0",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));",
@@ -192,9 +203,12 @@
                 ]
               }
             }
-          ]
+          ],
+          "_postman_id": "5455832f-2472-4360-952d-4213de68a062"
         }
-      ]
+      ],
+      "_postman_id": "ea299414-0148-4d9f-8f81-b3e80edd23ca",
+      "description": ""
     },
     {
       "name": "Bookings - Read",
@@ -206,7 +220,8 @@
             "header": [
               {
                 "key": "Accept",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               }
             ],
             "url": {
@@ -218,13 +233,14 @@
                 "booking"
               ]
             },
-            "description": "List all bookings. Only bookingid is returned per item \u2014 full details require GET /booking/{id}."
+            "description": "List all bookings. Only bookingid is returned per item — full details require GET /booking/{id}."
           },
           "response": [],
           "event": [
             {
               "listen": "test",
               "script": {
+                "id": "b5854d65-36c2-4cbc-911e-673854db70c1",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));",
@@ -236,7 +252,8 @@
                 ]
               }
             }
-          ]
+          ],
+          "_postman_id": "9f63717b-4c24-4864-bd47-5e8630dc792c"
         },
         {
           "name": "06 Bookings - GET /booking filter firstname=NonExistentXYZ",
@@ -245,7 +262,8 @@
             "header": [
               {
                 "key": "Accept",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               }
             ],
             "url": {
@@ -264,6 +282,7 @@
             {
               "listen": "test",
               "script": {
+                "id": "e1421285-3fad-4c67-a8d0-f01cfb90ded3",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));",
@@ -273,7 +292,8 @@
                 ]
               }
             }
-          ]
+          ],
+          "_postman_id": "a9536916-38b8-4d28-aa0c-335b667fe6ae"
         },
         {
           "name": "07 Booking - GET /booking/1 no Accept header (expect 418)",
@@ -290,13 +310,14 @@
                 "1"
               ]
             },
-            "description": "Omitting Accept header returns 418. This is intentional platform behaviour but undocumented \u2014 difference #3."
+            "description": "Omitting Accept header returns 418. This is intentional platform behaviour but undocumented — difference #3."
           },
           "response": [],
           "event": [
             {
               "listen": "test",
               "script": {
+                "id": "12770f4c-d343-4360-8c3a-b371111b45e0",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"Status is 418 I'm a Teapot when Accept header missing\", () => pm.response.to.have.status(418));",
@@ -304,9 +325,12 @@
                 ]
               }
             }
-          ]
+          ],
+          "_postman_id": "ca796a99-f295-4caa-ad01-1cbf4ede8124"
         }
-      ]
+      ],
+      "_postman_id": "07d8618e-14a2-4459-97e6-a9ef49d07be2",
+      "description": ""
     },
     {
       "name": "Chained Lifecycle",
@@ -318,11 +342,13 @@
             "header": [
               {
                 "key": "Content-Type",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               },
               {
                 "key": "Accept",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               }
             ],
             "url": {
@@ -350,9 +376,10 @@
             {
               "listen": "test",
               "script": {
+                "id": "a4f3f718-b673-43c0-acc2-40bd83141cb7",
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Status is 200 (doc says 200; create returns 200 not 201 \u2014 difference #4)\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Status is 200 (doc says 200; create returns 200 not 201 — difference #4)\", () => pm.response.to.have.status(200));",
                   "pm.test(\"Response time < 3000ms\", () => pm.expect(pm.response.responseTime).to.be.below(3000));",
                   "pm.test(\"Body has bookingid\", () => {",
                   "    const body = pm.response.json();",
@@ -373,7 +400,8 @@
                 ]
               }
             }
-          ]
+          ],
+          "_postman_id": "a894893a-250b-4357-8968-4d7f012ed9e7"
         },
         {
           "name": "09 Chain Step 2 - GET /booking/{bookingId} read back",
@@ -382,7 +410,8 @@
             "header": [
               {
                 "key": "Accept",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               }
             ],
             "url": {
@@ -402,6 +431,7 @@
             {
               "listen": "test",
               "script": {
+                "id": "3e702b95-e9f2-4be8-9303-52a01d7c23df",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));",
@@ -418,7 +448,8 @@
                 ]
               }
             }
-          ]
+          ],
+          "_postman_id": "986e41c5-c89d-431b-be37-9dd9efab5b17"
         },
         {
           "name": "10 Chain Step 3 - PUT /booking/{bookingId} full update",
@@ -427,15 +458,18 @@
             "header": [
               {
                 "key": "Content-Type",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               },
               {
                 "key": "Accept",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               },
               {
                 "key": "Cookie",
-                "value": "token={{token}}"
+                "value": "token={{token}}",
+                "type": "text"
               }
             ],
             "url": {
@@ -464,6 +498,7 @@
             {
               "listen": "test",
               "script": {
+                "id": "25e5a71f-170e-480e-8972-11dc254b2a59",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));",
@@ -475,7 +510,8 @@
                 ]
               }
             }
-          ]
+          ],
+          "_postman_id": "d4319062-3d48-463d-80cf-68ed97ccdf2e"
         },
         {
           "name": "11 Chain Step 4 - PATCH /booking/{bookingId} partial update",
@@ -484,15 +520,18 @@
             "header": [
               {
                 "key": "Content-Type",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               },
               {
                 "key": "Accept",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               },
               {
                 "key": "Cookie",
-                "value": "token={{token}}"
+                "value": "token={{token}}",
+                "type": "text"
               }
             ],
             "url": {
@@ -514,13 +553,14 @@
                 }
               }
             },
-            "description": "Chain step 4: partial update \u2014 only firstname and totalprice changed, other fields preserved."
+            "description": "Chain step 4: partial update — only firstname and totalprice changed, other fields preserved."
           },
           "response": [],
           "event": [
             {
               "listen": "test",
               "script": {
+                "id": "316e9e8c-59b6-454b-903e-dd03860cb6d1",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));",
@@ -531,7 +571,8 @@
                 ]
               }
             }
-          ]
+          ],
+          "_postman_id": "9b816523-e509-4c12-81ed-74e75d8d16ca"
         },
         {
           "name": "12 Chain Step 5 - DELETE /booking/{bookingId}",
@@ -540,7 +581,8 @@
             "header": [
               {
                 "key": "Cookie",
-                "value": "token={{token}}"
+                "value": "token={{token}}",
+                "type": "text"
               }
             ],
             "url": {
@@ -553,22 +595,24 @@
                 "{{bookingId}}"
               ]
             },
-            "description": "Chain step 5: delete booking. Returns 201 Created (not 204 No Content) \u2014 difference #5."
+            "description": "Chain step 5: delete booking. Returns 201 Created (not 204 No Content) — difference #5."
           },
           "response": [],
           "event": [
             {
               "listen": "test",
               "script": {
+                "id": "60138f73-c68e-4f02-ba1d-4c69e570881b",
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Status is 201 (docs say 201 for DELETE \u2014 different from REST convention 204)\", () => pm.response.to.have.status(201));",
+                  "pm.test(\"Status is 201 (docs say 201 for DELETE — different from REST convention 204)\", () => pm.response.to.have.status(201));",
                   "pm.test(\"Response time < 3000ms\", () => pm.expect(pm.response.responseTime).to.be.below(3000));",
                   "pm.test(\"Body is 'Created'\", () => pm.expect(pm.response.text()).to.include(\"Created\"));"
                 ]
               }
             }
-          ]
+          ],
+          "_postman_id": "7daa7c55-9c58-4044-a6c0-0fa070973616"
         },
         {
           "name": "13 Chain Step 6 - GET /booking/{bookingId} confirm deleted (expect 404)",
@@ -577,7 +621,8 @@
             "header": [
               {
                 "key": "Accept",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               }
             ],
             "url": {
@@ -590,13 +635,14 @@
                 "{{bookingId}}"
               ]
             },
-            "description": "Chain step 6: verify booking is gone \u2014 404 confirms deletion."
+            "description": "Chain step 6: verify booking is gone — 404 confirms deletion."
           },
           "response": [],
           "event": [
             {
               "listen": "test",
               "script": {
+                "id": "bd065ee1-b884-4e82-a6fe-b4cf9998bbb8",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"Status is 404 after deletion\", () => pm.response.to.have.status(404));",
@@ -604,9 +650,12 @@
                 ]
               }
             }
-          ]
+          ],
+          "_postman_id": "c73873d9-2dcd-4c62-8df8-03294a5ae828"
         }
-      ]
+      ],
+      "_postman_id": "34d71768-e960-449e-8dba-e678be9d5a22",
+      "description": ""
     },
     {
       "name": "Negative & Edge Cases",
@@ -618,11 +667,13 @@
             "header": [
               {
                 "key": "Content-Type",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               },
               {
                 "key": "Accept",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               }
             ],
             "url": {
@@ -650,6 +701,7 @@
             {
               "listen": "test",
               "script": {
+                "id": "09f3ab1a-b4d2-4695-9869-2cb7adb9dc87",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"Status is 400 or 500 (server rejects missing firstname)\", () => {",
@@ -658,7 +710,8 @@
                 ]
               }
             }
-          ]
+          ],
+          "_postman_id": "aee48b88-8548-4167-8742-32df5fc56173"
         },
         {
           "name": "15 Negative - POST /booking checkout before checkin",
@@ -667,11 +720,13 @@
             "header": [
               {
                 "key": "Content-Type",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               },
               {
                 "key": "Accept",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               }
             ],
             "url": {
@@ -692,16 +747,17 @@
                 }
               }
             },
-            "description": "Checkout before checkin \u2014 API should reject with 400. If it returns 200 this is a defect."
+            "description": "Checkout before checkin — API should reject with 400. If it returns 200 this is a defect."
           },
           "response": [],
           "event": [
             {
               "listen": "test",
               "script": {
+                "id": "6dbcebcf-3363-49f9-8b8d-3a31a7003fa8",
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"API accepts inverted dates (checkout before checkin) \u2014 doc-vs-behaviour difference #6\", () => {",
+                  "pm.test(\"API accepts inverted dates (checkout before checkin) — doc-vs-behaviour difference #6\", () => {",
                   "    pm.expect([200, 400]).to.include(pm.response.code);",
                   "    if (pm.response.code === 200) {",
                   "        const bid = pm.response.json().bookingid;",
@@ -714,7 +770,8 @@
                 ]
               }
             }
-          ]
+          ],
+          "_postman_id": "4621ee4a-91db-439a-a227-37e2467afaac"
         },
         {
           "name": "16 Negative - POST /booking totalprice as negative number",
@@ -723,11 +780,13 @@
             "header": [
               {
                 "key": "Content-Type",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               },
               {
                 "key": "Accept",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               }
             ],
             "url": {
@@ -755,6 +814,7 @@
             {
               "listen": "test",
               "script": {
+                "id": "94e6b1e5-5b1c-4f81-9065-7b85a929aa25",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"Status returned for negative totalprice\", () => pm.expect(pm.response.code).to.be.oneOf([200, 400]));",
@@ -766,7 +826,8 @@
                 ]
               }
             }
-          ]
+          ],
+          "_postman_id": "d0c40793-2b08-41e8-8ea0-4c1752d4925d"
         },
         {
           "name": "17 Negative - PUT /booking/{id} without auth token (expect 403)",
@@ -775,11 +836,13 @@
             "header": [
               {
                 "key": "Content-Type",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               },
               {
                 "key": "Accept",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               }
             ],
             "url": {
@@ -808,6 +871,7 @@
             {
               "listen": "test",
               "script": {
+                "id": "7b3e1f79-e5dd-4470-b998-04cb35d02f81",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"Status is 403 without token (auth required for update)\", () => pm.response.to.have.status(403));",
@@ -815,7 +879,8 @@
                 ]
               }
             }
-          ]
+          ],
+          "_postman_id": "de6c5da2-714e-48e3-b545-86b67c6f80f1"
         },
         {
           "name": "18 Negative - DELETE /booking/{id} without auth token (expect 403)",
@@ -824,7 +889,8 @@
             "header": [
               {
                 "key": "Accept",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               }
             ],
             "url": {
@@ -844,13 +910,15 @@
             {
               "listen": "test",
               "script": {
+                "id": "2407ce37-74c9-4d41-9dfb-64477c81c963",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"Status is 403 without token\", () => pm.response.to.have.status(403));"
                 ]
               }
             }
-          ]
+          ],
+          "_postman_id": "efb91953-070e-4305-883a-33a22ad27b26"
         },
         {
           "name": "19 Negative - GET /booking/{id} non-existent id",
@@ -859,7 +927,8 @@
             "header": [
               {
                 "key": "Accept",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               }
             ],
             "url": {
@@ -879,6 +948,7 @@
             {
               "listen": "test",
               "script": {
+                "id": "9bcb3d4d-9c09-4b6a-a9a4-0ad140b9dc67",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"Status is 404 for non-existent booking\", () => pm.response.to.have.status(404));",
@@ -886,7 +956,8 @@
                 ]
               }
             }
-          ]
+          ],
+          "_postman_id": "bc52f715-3658-4647-9fd4-f2181a14048b"
         },
         {
           "name": "20 Negative - PUT /booking/{id} with wrong token (expect 403)",
@@ -895,15 +966,18 @@
             "header": [
               {
                 "key": "Content-Type",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               },
               {
                 "key": "Accept",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               },
               {
                 "key": "Cookie",
-                "value": "token=INVALIDTOKEN99"
+                "value": "token=INVALIDTOKEN99",
+                "type": "text"
               }
             ],
             "url": {
@@ -932,13 +1006,15 @@
             {
               "listen": "test",
               "script": {
+                "id": "d0b85bfb-f0be-43d6-8dda-b1f4e985d6ce",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"Status is 403 with invalid token\", () => pm.response.to.have.status(403));"
                 ]
               }
             }
-          ]
+          ],
+          "_postman_id": "63f75a75-2e36-4fe1-a5fa-580d611bbd27"
         },
         {
           "name": "21 Edge - POST /booking with very long firstname (500 chars)",
@@ -947,11 +1023,13 @@
             "header": [
               {
                 "key": "Content-Type",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               },
               {
                 "key": "Accept",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               }
             ],
             "url": {
@@ -979,6 +1057,7 @@
             {
               "listen": "test",
               "script": {
+                "id": "87cd6d19-6054-40cf-b991-5f08c49e7358",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"API accepts or rejects 500-char firstname\", () => pm.expect([200, 400]).to.include(pm.response.code));",
@@ -990,7 +1069,8 @@
                 ]
               }
             }
-          ]
+          ],
+          "_postman_id": "73b6150e-25f4-4ad5-8daf-dfbcc2984b90"
         },
         {
           "name": "22 Edge - POST /booking additionalneeds with special characters",
@@ -999,11 +1079,13 @@
             "header": [
               {
                 "key": "Content-Type",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               },
               {
                 "key": "Accept",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               }
             ],
             "url": {
@@ -1024,13 +1106,14 @@
                 }
               }
             },
-            "description": "XSS payload in additionalneeds: API stores it as-is (no sanitisation at API layer \u2014 sanitisation expected at render layer)."
+            "description": "XSS payload in additionalneeds: API stores it as-is (no sanitisation at API layer — sanitisation expected at render layer)."
           },
           "response": [],
           "event": [
             {
               "listen": "test",
               "script": {
+                "id": "f66510f5-5167-4a2c-8b8b-dc6c6cffb236",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"Status is 200 (special chars in additionalneeds accepted)\", () => pm.response.to.have.status(200));",
@@ -1042,9 +1125,12 @@
                 ]
               }
             }
-          ]
+          ],
+          "_postman_id": "0f284f0c-af2b-4f7f-bccb-bf03cb327ec1"
         }
-      ]
+      ],
+      "_postman_id": "083115bb-fe37-4e9c-8edc-5768611332af",
+      "description": ""
     },
     {
       "name": "Permissions & Auth Mechanism",
@@ -1056,11 +1142,13 @@
             "header": [
               {
                 "key": "Authorization",
-                "value": "Basic YWRtaW46cGFzc3dvcmQxMjM="
+                "value": "Basic YWRtaW46cGFzc3dvcmQxMjM=",
+                "type": "text"
               },
               {
                 "key": "Accept",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               }
             ],
             "url": {
@@ -1080,13 +1168,15 @@
             {
               "listen": "test",
               "script": {
+                "id": "8ad0f9a1-72bc-43ab-a754-17398df42640",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"Basic Auth on DELETE returns 403 (only Cookie token accepted for mutations)\", () => pm.response.to.have.status(403));"
                 ]
               }
             }
-          ]
+          ],
+          "_postman_id": "c86adcae-3ee9-4f35-8d37-95f9416beb1a"
         },
         {
           "name": "24 Permissions - GET /booking with Basic Auth (read-only)",
@@ -1095,11 +1185,13 @@
             "header": [
               {
                 "key": "Accept",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               },
               {
                 "key": "Authorization",
-                "value": "Basic YWRtaW46cGFzc3dvcmQxMjM="
+                "value": "Basic YWRtaW46cGFzc3dvcmQxMjM=",
+                "type": "text"
               }
             ],
             "url": {
@@ -1118,6 +1210,7 @@
             {
               "listen": "test",
               "script": {
+                "id": "d4f156ec-81b4-4305-bb4f-cd74ca8d3c24",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"GET /booking with Basic Auth returns 200 (reads are unauthenticated)\", () => pm.response.to.have.status(200));",
@@ -1125,9 +1218,12 @@
                 ]
               }
             }
-          ]
+          ],
+          "_postman_id": "f987a49d-1028-46eb-af55-2cbaa52009a6"
         }
-      ]
+      ],
+      "_postman_id": "141bfec1-53b4-4982-9cd9-f0f60961a55b",
+      "description": ""
     },
     {
       "name": "Website vs API",
@@ -1139,11 +1235,13 @@
             "header": [
               {
                 "key": "Content-Type",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               },
               {
                 "key": "Accept",
-                "value": "application/json"
+                "value": "application/json",
+                "type": "text"
               }
             ],
             "url": {
@@ -1171,6 +1269,7 @@
             {
               "listen": "test",
               "script": {
+                "id": "9578c59d-6f9d-4cad-86dd-01769e5e4d95",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"Website-vs-API: inverted dates accepted by API (website blocks via calendar UI)\", () => {",
@@ -1184,7 +1283,8 @@
                 ]
               }
             }
-          ]
+          ],
+          "_postman_id": "02c9c6e3-310b-4958-b253-a8819b3f0498"
         },
         {
           "name": "28 Cleanup - DELETE inverted-dates booking if created",
@@ -1193,7 +1293,8 @@
             "header": [
               {
                 "key": "Cookie",
-                "value": "token={{token}}"
+                "value": "token={{token}}",
+                "type": "text"
               }
             ],
             "url": {
@@ -1213,15 +1314,19 @@
             {
               "listen": "test",
               "script": {
+                "id": "72b8914a-b13e-400f-b3d2-c29e36905c73",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"Cleanup: 201 or 404\", () => pm.expect([201, 404]).to.include(pm.response.code));"
                 ]
               }
             }
-          ]
+          ],
+          "_postman_id": "30bc9d75-5b63-4e34-96ae-e0337de14256"
         }
-      ]
+      ],
+      "_postman_id": "7a9abcaf-3507-4baa-9f32-7aae683d95ec",
+      "description": ""
     },
     {
       "name": "Cleanup",
@@ -1233,7 +1338,8 @@
             "header": [
               {
                 "key": "Cookie",
-                "value": "token={{token}}"
+                "value": "token={{token}}",
+                "type": "text"
               }
             ],
             "url": {
@@ -1253,6 +1359,7 @@
             {
               "listen": "test",
               "script": {
+                "id": "5a7153dd-4370-4b11-a8b3-b4c44f5457fb",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"Cleanup: 201 or 405 (booking may not have been created)\", () => {",
@@ -1261,7 +1368,8 @@
                 ]
               }
             }
-          ]
+          ],
+          "_postman_id": "f7121b75-f2ad-49ae-846a-9516fa804c15"
         },
         {
           "name": "26 Cleanup - DELETE special-char booking",
@@ -1270,7 +1378,8 @@
             "header": [
               {
                 "key": "Cookie",
-                "value": "token={{token}}"
+                "value": "token={{token}}",
+                "type": "text"
               }
             ],
             "url": {
@@ -1290,64 +1399,80 @@
             {
               "listen": "test",
               "script": {
+                "id": "bc18e8ab-e6b8-4d35-93d4-c4d037b20ff3",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"Cleanup: 201 or 404\", () => pm.expect([201, 404]).to.include(pm.response.code));"
                 ]
               }
             }
-          ]
+          ],
+          "_postman_id": "5cedfa11-9f84-49b7-8127-ae8b1e3e1f5b"
         }
-      ]
+      ],
+      "_postman_id": "371070a8-9bd4-4310-b6ae-567ddf93bac2",
+      "description": ""
     }
   ],
   "variable": [
     {
+      "id": "b4badd95-1aa5-46f6-a30e-afc0403396ef",
       "key": "baseUrl",
       "value": "https://restful-booker.herokuapp.com",
       "type": "string"
     },
     {
+      "id": "dcbeb71b-9590-488e-9e68-4eb6ba1e4689",
       "key": "adminUser",
       "value": "admin",
       "type": "string"
     },
     {
+      "id": "147bda23-4da6-41fe-a22b-ebe1b5aa05bf",
       "key": "adminPass",
       "value": "",
-      "type": "string"
+      "type": "string",
+      "description": "Set in environment Current Value — do not commit"
     },
     {
+      "id": "e51d4db9-e56e-40f1-8ea3-af7d0ce50b43",
       "key": "token",
       "value": "",
-      "type": "string"
+      "type": "string",
+      "description": "Auto-populated by request 02"
     },
     {
+      "id": "10ef9184-2739-4c4e-8609-91a6b77612f3",
       "key": "bookingId",
       "value": "",
       "type": "string"
     },
     {
+      "id": "7aaea164-01cb-4095-b909-d39d29e1da6e",
       "key": "longNameBookingId",
       "value": "",
       "type": "string"
     },
     {
+      "id": "617f0f9a-c657-4417-ab3f-0551555b9626",
       "key": "specialCharBookingId",
       "value": "",
       "type": "string"
     },
     {
+      "id": "65aeb24c-d9e9-4e3d-8ca1-9666f609a40e",
       "key": "invertedDatesBookingId2",
       "value": "",
       "type": "string"
     },
     {
+      "id": "559b0efe-fed6-4876-ba76-23d4e1979a20",
       "key": "negPriceBookingId",
       "value": "",
       "type": "string"
     },
     {
+      "id": "295f42f4-aac3-4dfa-9a7f-e8f144d6f5fd",
       "key": "invertedDateBookingId",
       "value": "",
       "type": "string"
