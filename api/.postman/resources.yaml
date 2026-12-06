@@ -1,0 +1,9 @@
+# Use this workspace to collaborate
+workspace:
+  id: 2d3f2ba0-12bb-41d1-832b-0cf3cfe7ab06
+
+localResources:
+  collections:
+    - ../collection.json
+  environments:
+    - ../environment.json
