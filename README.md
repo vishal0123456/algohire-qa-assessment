@@ -6,7 +6,7 @@
 
 ## Walkthrough Video
 
-> 📹 **[INSERT YOUR GOOGLE DRIVE / LOOM LINK HERE]**
+> 📹 **[Walkthrough Video](https://www.loom.com/share/7bd7adbb1932450289588f478dea6a78)**
 >
 > The video script is in `docs/video-script.md`. Record it before submitting.
 
