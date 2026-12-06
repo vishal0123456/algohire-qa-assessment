@@ -2,7 +2,7 @@
 import sys, pathlib
 from playwright.sync_api import sync_playwright
 
-OUT = pathlib.Path(__file__).resolve().parents[1] / "evidence" / "explore"; OUT.mkdir(parents=True, exist_ok=True)
+OUT = pathlib.Path("../evidence/explore"); OUT.mkdir(parents=True, exist_ok=True)
 PAGES = {
     "home": "https://automationintesting.online/",
     "rooms": "https://automationintesting.online/rooms",
