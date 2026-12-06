@@ -1,9 +1,9 @@
 {
   "info": {
-    "_postman_id": "9c1a2620-7c82-4d93-8ddf-677a13a357f8",
+    "_postman_id": "2c75b152-4e3d-46cf-96dd-c9fdb8450613",
     "name": "Algohire QA \u2014 Restful-Booker API Tests",
-    "description": "QA assessment collection for Algohire Technologies.\n28 requests covering: health, auth (valid/invalid/missing), full CRUD chained lifecycle (7 steps), negative & edge cases, permissions, website-vs-API comparison, and cleanup.\nCredentials are stored in collection variables \u2014 never hardcoded.\nRun 'Auth - POST /auth valid credentials' first to populate {{token}}.",
-    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "QA assessment collection for Algohire Technologies.\n28 requests covering: health, auth (valid/invalid/missing), full CRUD chained lifecycle (7 steps), negative & edge cases, permissions, website-vs-API comparison, and cleanup.\nCredentials are stored in collection variables \u2014 never hardcoded.\nRun 'Auth - POST /auth valid credentials' first to populate {{token}}."
   },
   "item": [
     {
@@ -30,6 +30,7 @@
             },
             "description": "Verify the API is up. Docs say 200; actual returns 201 \u2014 documented difference #1."
           },
+          "response": [],
           "event": [
             {
               "listen": "test",
@@ -63,7 +64,6 @@
                 "auth"
               ]
             },
-            "description": "Obtain auth token. Credentials read from collection variables \u2014 never hardcoded.",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"username\": \"{{adminUser}}\",\n  \"password\": \"{{adminPass}}\"\n}",
@@ -72,8 +72,10 @@
                   "language": "json"
                 }
               }
-            }
+            },
+            "description": "Obtain auth token. Credentials read from collection variables \u2014 never hardcoded."
           },
+          "response": [],
           "event": [
             {
               "listen": "test",
@@ -113,7 +115,6 @@
                 "auth"
               ]
             },
-            "description": "Wrong password returns 200 with reason:'Bad credentials', not 401. Doc-vs-behaviour difference #2.",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"username\": \"{{adminUser}}\",\n  \"password\": \"WRONGPASSWORD\"\n}",
@@ -122,8 +123,10 @@
                   "language": "json"
                 }
               }
-            }
+            },
+            "description": "Wrong password returns 200 with reason:'Bad credentials', not 401. Doc-vs-behaviour difference #2."
           },
+          "response": [],
           "event": [
             {
               "listen": "test",
@@ -163,7 +166,6 @@
                 "auth"
               ]
             },
-            "description": "Missing password field: same response as wrong password \u2014 no distinction.",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"username\": \"{{adminUser}}\"\n}",
@@ -172,8 +174,10 @@
                   "language": "json"
                 }
               }
-            }
+            },
+            "description": "Missing password field: same response as wrong password \u2014 no distinction."
           },
+          "response": [],
           "event": [
             {
               "listen": "test",
@@ -190,8 +194,7 @@
             }
           ]
         }
-      ],
-      "_postman_isSubFolder": false
+      ]
     },
     {
       "name": "Bookings - Read",
@@ -217,6 +220,7 @@
             },
             "description": "List all bookings. Only bookingid is returned per item \u2014 full details require GET /booking/{id}."
           },
+          "response": [],
           "event": [
             {
               "listen": "test",
@@ -255,6 +259,7 @@
             },
             "description": "Filter by firstname with no match returns empty array, not 404."
           },
+          "response": [],
           "event": [
             {
               "listen": "test",
@@ -287,6 +292,7 @@
             },
             "description": "Omitting Accept header returns 418. This is intentional platform behaviour but undocumented \u2014 difference #3."
           },
+          "response": [],
           "event": [
             {
               "listen": "test",
@@ -300,8 +306,7 @@
             }
           ]
         }
-      ],
-      "_postman_isSubFolder": false
+      ]
     },
     {
       "name": "Chained Lifecycle",
@@ -329,7 +334,6 @@
                 "booking"
               ]
             },
-            "description": "Chain step 1: create booking; store bookingId for subsequent steps.",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"firstname\": \"QAChainTest\",\n  \"lastname\": \"AlgohireQA\",\n  \"totalprice\": 199,\n  \"depositpaid\": true,\n  \"bookingdates\": {\n    \"checkin\": \"2027-03-01\",\n    \"checkout\": \"2027-03-03\"\n  },\n  \"additionalneeds\": \"Breakfast\"\n}",
@@ -338,8 +342,10 @@
                   "language": "json"
                 }
               }
-            }
+            },
+            "description": "Chain step 1: create booking; store bookingId for subsequent steps."
           },
+          "response": [],
           "event": [
             {
               "listen": "test",
@@ -391,6 +397,7 @@
             },
             "description": "Chain step 2: read booking back and assert all fields match what was created."
           },
+          "response": [],
           "event": [
             {
               "listen": "test",
@@ -441,7 +448,6 @@
                 "{{bookingId}}"
               ]
             },
-            "description": "Chain step 3: full update with token auth via Cookie header.",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"firstname\": \"QAUpdatedGuest\",\n  \"lastname\": \"AlgohireQA\",\n  \"totalprice\": 350,\n  \"depositpaid\": false,\n  \"bookingdates\": {\n    \"checkin\": \"2027-03-01\",\n    \"checkout\": \"2027-03-05\"\n  },\n  \"additionalneeds\": \"Late checkout\"\n}",
@@ -450,8 +456,10 @@
                   "language": "json"
                 }
               }
-            }
+            },
+            "description": "Chain step 3: full update with token auth via Cookie header."
           },
+          "response": [],
           "event": [
             {
               "listen": "test",
@@ -497,7 +505,6 @@
                 "{{bookingId}}"
               ]
             },
-            "description": "Chain step 4: partial update \u2014 only firstname and totalprice changed, other fields preserved.",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"firstname\": \"QAPatchedGuest\",\n  \"totalprice\": 400\n}",
@@ -506,8 +513,10 @@
                   "language": "json"
                 }
               }
-            }
+            },
+            "description": "Chain step 4: partial update \u2014 only firstname and totalprice changed, other fields preserved."
           },
+          "response": [],
           "event": [
             {
               "listen": "test",
@@ -546,6 +555,7 @@
             },
             "description": "Chain step 5: delete booking. Returns 201 Created (not 204 No Content) \u2014 difference #5."
           },
+          "response": [],
           "event": [
             {
               "listen": "test",
@@ -582,6 +592,7 @@
             },
             "description": "Chain step 6: verify booking is gone \u2014 404 confirms deletion."
           },
+          "response": [],
           "event": [
             {
               "listen": "test",
@@ -595,8 +606,7 @@
             }
           ]
         }
-      ],
-      "_postman_isSubFolder": false
+      ]
     },
     {
       "name": "Negative & Edge Cases",
@@ -624,7 +634,6 @@
                 "booking"
               ]
             },
-            "description": "Missing firstname: expect rejection. Actual server behaviour documented.",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"lastname\": \"MissingFirstname\",\n  \"totalprice\": 100,\n  \"depositpaid\": true,\n  \"bookingdates\": {\n    \"checkin\": \"2027-04-01\",\n    \"checkout\": \"2027-04-02\"\n  }\n}",
@@ -633,8 +642,10 @@
                   "language": "json"
                 }
               }
-            }
+            },
+            "description": "Missing firstname: expect rejection. Actual server behaviour documented."
           },
+          "response": [],
           "event": [
             {
               "listen": "test",
@@ -672,7 +683,6 @@
                 "booking"
               ]
             },
-            "description": "Checkout before checkin \u2014 API should reject with 400. If it returns 200 this is a defect.",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"firstname\": \"DateTest\",\n  \"lastname\": \"QANeg\",\n  \"totalprice\": 100,\n  \"depositpaid\": false,\n  \"bookingdates\": {\n    \"checkin\": \"2027-04-10\",\n    \"checkout\": \"2027-04-05\"\n  }\n}",
@@ -681,8 +691,10 @@
                   "language": "json"
                 }
               }
-            }
+            },
+            "description": "Checkout before checkin \u2014 API should reject with 400. If it returns 200 this is a defect."
           },
+          "response": [],
           "event": [
             {
               "listen": "test",
@@ -727,7 +739,6 @@
                 "booking"
               ]
             },
-            "description": "Negative totalprice: API may accept it (defect) or reject it. Documents actual behaviour.",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"firstname\": \"NegPrice\",\n  \"lastname\": \"QAEdge\",\n  \"totalprice\": -500,\n  \"depositpaid\": false,\n  \"bookingdates\": {\n    \"checkin\": \"2027-05-01\",\n    \"checkout\": \"2027-05-02\"\n  }\n}",
@@ -736,8 +747,10 @@
                   "language": "json"
                 }
               }
-            }
+            },
+            "description": "Negative totalprice: API may accept it (defect) or reject it. Documents actual behaviour."
           },
+          "response": [],
           "event": [
             {
               "listen": "test",
@@ -779,7 +792,6 @@
                 "1"
               ]
             },
-            "description": "PUT without token: expect 403 Forbidden.",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"firstname\": \"UnAuthUpdate\",\n  \"lastname\": \"QA\",\n  \"totalprice\": 1,\n  \"depositpaid\": false,\n  \"bookingdates\": {\n    \"checkin\": \"2027-06-01\",\n    \"checkout\": \"2027-06-02\"\n  },\n  \"additionalneeds\": \"\"\n}",
@@ -788,8 +800,10 @@
                   "language": "json"
                 }
               }
-            }
+            },
+            "description": "PUT without token: expect 403 Forbidden."
           },
+          "response": [],
           "event": [
             {
               "listen": "test",
@@ -825,6 +839,7 @@
             },
             "description": "DELETE without token: expect 403 Forbidden."
           },
+          "response": [],
           "event": [
             {
               "listen": "test",
@@ -859,6 +874,7 @@
             },
             "description": "Non-existent booking ID: expect 404."
           },
+          "response": [],
           "event": [
             {
               "listen": "test",
@@ -900,7 +916,6 @@
                 "1"
               ]
             },
-            "description": "Invalid token value: expect 403.",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"firstname\": \"WrongToken\",\n  \"lastname\": \"QA\",\n  \"totalprice\": 1,\n  \"depositpaid\": false,\n  \"bookingdates\": {\n    \"checkin\": \"2027-07-01\",\n    \"checkout\": \"2027-07-02\"\n  },\n  \"additionalneeds\": \"\"\n}",
@@ -909,8 +924,10 @@
                   "language": "json"
                 }
               }
-            }
+            },
+            "description": "Invalid token value: expect 403."
           },
+          "response": [],
           "event": [
             {
               "listen": "test",
@@ -946,7 +963,6 @@
                 "booking"
               ]
             },
-            "description": "500-char firstname: API-level length enforcement check.",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"firstname\": \"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\",\n  \"lastname\": \"LongNameQA\",\n  \"totalprice\": 100,\n  \"depositpaid\": false,\n  \"bookingdates\": {\n    \"checkin\": \"2027-08-01\",\n    \"checkout\": \"2027-08-02\"\n  }\n}",
@@ -955,8 +971,10 @@
                   "language": "json"
                 }
               }
-            }
+            },
+            "description": "500-char firstname: API-level length enforcement check."
           },
+          "response": [],
           "event": [
             {
               "listen": "test",
@@ -997,7 +1015,6 @@
                 "booking"
               ]
             },
-            "description": "XSS payload in additionalneeds: API stores it as-is (no sanitisation at API layer \u2014 sanitisation expected at render layer).",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"firstname\": \"SpecialChar\",\n  \"lastname\": \"QAEdge\",\n  \"totalprice\": 100,\n  \"depositpaid\": true,\n  \"bookingdates\": {\n    \"checkin\": \"2027-09-01\",\n    \"checkout\": \"2027-09-02\"\n  },\n  \"additionalneeds\": \"<script>alert('xss')</script> & 'quotes' & emoji \\ud83c\\udf89\"\n}",
@@ -1006,8 +1023,10 @@
                   "language": "json"
                 }
               }
-            }
+            },
+            "description": "XSS payload in additionalneeds: API stores it as-is (no sanitisation at API layer \u2014 sanitisation expected at render layer)."
           },
+          "response": [],
           "event": [
             {
               "listen": "test",
@@ -1025,8 +1044,7 @@
             }
           ]
         }
-      ],
-      "_postman_isSubFolder": false
+      ]
     },
     {
       "name": "Permissions & Auth Mechanism",
@@ -1057,6 +1075,7 @@
             },
             "description": "Basic auth on a mutation endpoint: documents that only Cookie token is accepted."
           },
+          "response": [],
           "event": [
             {
               "listen": "test",
@@ -1094,6 +1113,7 @@
             },
             "description": "Reads don't need auth. Basic Auth header is accepted but irrelevant for GET."
           },
+          "response": [],
           "event": [
             {
               "listen": "test",
@@ -1107,8 +1127,7 @@
             }
           ]
         }
-      ],
-      "_postman_isSubFolder": false
+      ]
     },
     {
       "name": "Website vs API",
@@ -1136,7 +1155,6 @@
                 "booking"
               ]
             },
-            "description": "Website-vs-API comparison: the website's calendar prevents past/inverted dates. API may accept them directly.",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"firstname\": \"APIvsUI\",\n  \"lastname\": \"QACompare\",\n  \"totalprice\": 0,\n  \"depositpaid\": false,\n  \"bookingdates\": {\n    \"checkin\": \"2027-10-05\",\n    \"checkout\": \"2027-10-01\"\n  },\n  \"additionalneeds\": \"\"\n}",
@@ -1145,8 +1163,10 @@
                   "language": "json"
                 }
               }
-            }
+            },
+            "description": "Website-vs-API comparison: the website's calendar prevents past/inverted dates. API may accept them directly."
           },
+          "response": [],
           "event": [
             {
               "listen": "test",
@@ -1188,6 +1208,7 @@
             },
             "description": "Cleanup booking from test 27."
           },
+          "response": [],
           "event": [
             {
               "listen": "test",
@@ -1200,8 +1221,7 @@
             }
           ]
         }
-      ],
-      "_postman_isSubFolder": false
+      ]
     },
     {
       "name": "Cleanup",
@@ -1228,6 +1248,7 @@
             },
             "description": "Cleanup: delete any booking created in test 21 (long firstname)."
           },
+          "response": [],
           "event": [
             {
               "listen": "test",
@@ -1264,6 +1285,7 @@
             },
             "description": "Cleanup: delete booking from test 22 (special chars)."
           },
+          "response": [],
           "event": [
             {
               "listen": "test",
@@ -1276,8 +1298,7 @@
             }
           ]
         }
-      ],
-      "_postman_isSubFolder": false
+      ]
     }
   ],
   "variable": [
@@ -1294,14 +1315,12 @@
     {
       "key": "adminPass",
       "value": "",
-      "type": "string",
-      "description": "Set this before running \u2014 do not commit"
+      "type": "string"
     },
     {
       "key": "token",
       "value": "",
-      "type": "string",
-      "description": "Populated by test 02 \u2014 do not commit"
+      "type": "string"
     },
     {
       "key": "bookingId",
@@ -1332,17 +1351,6 @@
       "key": "invertedDateBookingId",
       "value": "",
       "type": "string"
-    }
-  ],
-  "event": [
-    {
-      "listen": "prerequest",
-      "script": {
-        "type": "text/javascript",
-        "exec": [
-          "// Collection-level pre-request"
-        ]
-      }
     }
   ]
 }

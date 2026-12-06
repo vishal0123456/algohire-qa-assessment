@@ -1,20 +1,67 @@
 {
-  "id": "algohire-qa-env",
-  "name": "Restful-Booker — QA Assessment",
+  "id": "813c203a-c230-4405-ad23-2e5928cd1cc2",
+  "name": "Restful-Booker \u2014 QA Assessment",
   "values": [
-    {"key": "baseUrl",   "value": "https://restful-booker.herokuapp.com", "enabled": true},
-    {"key": "adminUser", "value": "admin", "enabled": true},
-    {"key": "adminPass", "value": "",      "enabled": true,  "type": "secret",
-     "description": "Fill before running — never commit the actual value"},
-    {"key": "token",     "value": "",      "enabled": true,  "type": "secret",
-     "description": "Auto-populated by request 02 — never commit"},
-    {"key": "bookingId", "value": "",      "enabled": true},
-    {"key": "longNameBookingId",       "value": "", "enabled": true},
-    {"key": "specialCharBookingId",    "value": "", "enabled": true},
-    {"key": "invertedDatesBookingId2", "value": "", "enabled": true},
-    {"key": "negPriceBookingId",       "value": "", "enabled": true},
-    {"key": "invertedDateBookingId",   "value": "", "enabled": true}
+    {
+      "key": "baseUrl",
+      "value": "https://restful-booker.herokuapp.com",
+      "enabled": true,
+      "type": "default"
+    },
+    {
+      "key": "adminUser",
+      "value": "admin",
+      "enabled": true,
+      "type": "default"
+    },
+    {
+      "key": "adminPass",
+      "value": "",
+      "enabled": true,
+      "type": "secret"
+    },
+    {
+      "key": "token",
+      "value": "",
+      "enabled": true,
+      "type": "secret"
+    },
+    {
+      "key": "bookingId",
+      "value": "",
+      "enabled": true,
+      "type": "default"
+    },
+    {
+      "key": "longNameBookingId",
+      "value": "",
+      "enabled": true,
+      "type": "default"
+    },
+    {
+      "key": "specialCharBookingId",
+      "value": "",
+      "enabled": true,
+      "type": "default"
+    },
+    {
+      "key": "invertedDatesBookingId2",
+      "value": "",
+      "enabled": true,
+      "type": "default"
+    },
+    {
+      "key": "negPriceBookingId",
+      "value": "",
+      "enabled": true,
+      "type": "default"
+    },
+    {
+      "key": "invertedDateBookingId",
+      "value": "",
+      "enabled": true,
+      "type": "default"
+    }
   ],
-  "_postman_variable_scope": "environment",
-  "note": "adminPass and token must be set locally and must NOT be committed to the repository"
+  "_postman_variable_scope": "environment"
 }
